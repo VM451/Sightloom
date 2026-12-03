@@ -1,37 +1,90 @@
-# Sightloom
+<p align="center">
+  <img src="./assets/readme/hero.gif" width="100%" alt="Sightloom — on-device image understanding for text-only coding agents on macOS Apple Silicon">
+</p>
 
-Sightloom is a local Devin plugin and stdio MCP server that gives text-only coding agents practical image understanding on macOS. It analyzes screenshots, UI mockups, diagrams, documents, and other images entirely on-device with Apple Foundation Models and Apple Vision.
+<p align="center">
+  <a href="#quick-start">Quick Start</a> · <a href="#mcp-tools">MCP Tools</a> · <a href="#verification--benchmarks">Verification</a> · <a href="#configuration-privacy--current-limits">Configuration</a>
+</p>
 
-No image, extracted text, or generated description is sent to a network service by Sightloom.
+<p align="center"><sub>Static fallback: <a href="./assets/readme/hero.svg">assets/readme/hero.svg</a></sub></p>
 
-## Requirements
+Sightloom is a local Devin plugin and stdio MCP server for macOS Apple Silicon. It gives text-only coding models structured visual evidence from screenshots, UI mockups, diagrams, and documents, using Apple Foundation Models and Apple Vision entirely on-device. Coding agents that cannot see pixels get grounded facts instead of guesses, and no image, extracted text, or description ever leaves the machine.
 
-- macOS 27 or newer on Apple Silicon
-- Apple Intelligence enabled and the system model downloaded
-- A system model with the vision capability
-- Devin CLI/Desktop with local plugin support
+## See It Work (Real Output)
 
-Check the machine with:
+Real output from `Tests/Fixtures/ui-settings.png`, a 900×600 settings screen.
 
-```sh
-./bin/sightloom check-availability
+`extract_text` (Vision OCR only):
+
+```text
+- [1] Settings — top-left, confidence 1.00
+- [2] Allow Notifications — top-center, confidence 1.00
+- [3] Show Previews — center, confidence 1.00
+- [4] When Unlocked — middle-right, confidence 1.00
+- [5] Save Changes — bottom-center, confidence 1.00
+- [6] Error: Header spacing is inconsistent — bottom-left, confidence 1.00
 ```
 
-## Install in Devin
+`ask_about_image` with `What color is the Save Changes button?`:
 
-From this repository checkout:
+```text
+## Answer
+The Save Changes button is blue.
+
+## Supporting evidence
+- Save Changes is displayed inside a blue rectangular button.
+
+## Confidence and caveats
+- Confidence: high
+- Caveat: No color swatch or color picker is visible to confirm the exact shade of blue.
+```
+
+| Verified | Result |
+| --- | --- |
+| Swift tests | `74/74` passing |
+| OCR accuracy | `99.3%` mean character accuracy on 100 benchmark cases |
+| OCR latency | `116 ms` median |
+| Binary | `7.7 MiB` arm64 release build |
+
+## How It Works
+
+<p align="center">
+  <img src="./assets/readme/architecture.svg" width="100%" alt="Sightloom pipeline: image input, Swift stdio MCP server, Apple Intelligence with Vision OCR and layout, and structured evidence with a SHA-256 LRU cache, all inside an on-device sandbox with zero network calls">
+</p>
+
+- **Multimodal grounding.** Foundation Models receives the image directly, and Vision facts (OCR text, regions, colors, classifications) are supplied alongside it, so answers are checked against exact extracted text.
+- **OCR-only fallback.** When Apple Intelligence is unavailable, description tools return a clearly labeled Vision-only result, and `extract_text` always works without the language model.
+- **Zero network calls.** Sightloom makes no network requests. Analysis runs through Apple frameworks, and results are cached locally by image content hash.
+
+## Quick Start
+
+Requirements: macOS 27 or newer on Apple Silicon, Apple Intelligence enabled with the system model downloaded, and a Devin CLI or Desktop build with local plugin support.
 
 ```sh
 ./Scripts/build-plugin-binary.sh release
 devin plugins install --local --yes .
-devin plugins info sightloom
+./bin/sightloom check-availability
 ```
 
-The plugin manifest starts `./bin/sightloom serve` over stdio and installs the `sightloom` skill. MCP tools are exposed through Devin's MCP bridge as server `sightloom`, including `describe_image`, `describe_ui`, `extract_text`, `ask_about_image`, `describe_images`, `check_availability`, and `clear_cache`.
+The plugin starts `./bin/sightloom serve` over stdio and installs the `sightloom` skill. Verify the plugin with `devin plugins info sightloom`.
 
-For a catalog/git installation, the `bin/sightloom` arm64 binary must be present in the distributed plugin bundle or produced by the install workflow. The local development binary is currently ad-hoc linker-signed; notarized distribution remains release packaging work.
+## MCP Tools
 
-## CLI usage
+All tools run locally and take either a local `path` (preferred) or `base64` / a `data:` URL.
+
+| Tool | Purpose | Notes |
+| --- | --- | --- |
+| `describe_image` | Structured text description of any supported image | `detail`, `focus` |
+| `describe_ui` | UI screenshots, mockups, and error dialogs | Components, layout, colors, visible states |
+| `extract_text` | OCR-only visible text in reading order | Fast path; no visual reasoning |
+| `ask_about_image` | Answer one targeted question about an image | `question` is required |
+| `describe_images` | Batch analysis, up to `batchImageLimit` images | `paths` / `base64_images`, optional `comparison` |
+| `check_availability` | Apple Intelligence and vision capability report | Use for setup and diagnostics |
+| `clear_cache` | Delete the local analysis cache | Does not delete user images |
+
+Supported inputs: PNG, JPEG, HEIC/HEIF, WebP, GIF (first frame), TIFF, and PDF (first pages, rendered as images).
+
+CLI equivalents:
 
 ```sh
 sightloom describe-image <image> [--detail brief|standard|detailed] [--focus <text>] [--json]
@@ -46,18 +99,53 @@ sightloom benchmark [--ocr-only] [--skip-questions] [--limit N] [--category NAME
 sightloom serve
 ```
 
-Supported inputs are PNG, JPEG, HEIC/HEIF, WebP, GIF (first frame), TIFF, and PDF (first pages, rendered as images). Paths and base64/data-url payloads are supported by the MCP tools; paths are preferred.
+## Verification & Benchmarks
 
-## Configuration
+Run the full check in one command:
 
-Sightloom works with no configuration. Optional JSON can be supplied through, in precedence order:
+```sh
+./Scripts/verify.sh
+```
+
+It runs `swift test` (through `agent-heavyweight` when present), `./bin/sightloom check-availability`, and a stdio MCP smoke test (`initialize`, `tools/list`, `extract_text`). Build the release binary first.
+
+The Swift Testing suite has **74 tests** (62 `SightloomCoreTests` + 12 `SightloomMCPTests`), all fast and deterministic with no language-model inference:
+
+- **Image loading:** file, raw base64, and `data:` URL inputs with identical content hashes; invalid, empty, oversized, corrupt, missing, and directory inputs.
+- **Security:** path allow-listing against custom roots, and blocking of sensitive directories (`.ssh`, `.aws`, `.gnupg`, `.kube`, keychains) even inside an allowed root.
+- **Formats:** PNG, JPEG, TIFF, and GIF decoding; downscaling; PDF rendering with page limits; corrupt-PDF errors.
+- **Rendering:** markdown sections for every tool output, fallbacks, and truncation.
+- **Cache:** size-based LRU eviction, recency refresh on read, key order independence, corrupt-entry handling, and cross-mode isolation of attachment-dependent results.
+- **Configuration:** `SIGHTLOOM_CONFIG_JSON` / `SIGHTLOOM_CONFIG` / `PLUGIN_DATA` precedence, cache and allowed-root resolution, and all 14 error descriptions.
+- **Perception:** dominant colors and Vision OCR across error-dialog, diagram, and mockup benchmark cases.
+- **MCP:** tool schemas and annotations, base64 and data-URL extraction, caching through `clear_cache`, and tool errors for invalid input and unknown tools.
+
+Benchmark corpus: `Benchmarks/Corpus/benchmark.json` holds 100 deterministic synthetic cases across UI screenshots, mockups, error dialogs, charts, diagrams, handwriting, and photo-like scenes, each with ground-truth text, facts, questions, and forbidden claims.
+
+```sh
+# Fast corpus/OCR validation
+sightloom benchmark --ocr-only
+
+# Representative smoke run
+sightloom benchmark --limit 10 --skip-questions
+
+# Full generation + question benchmark
+sightloom benchmark --output Benchmarks/Results/full.json
+```
+
+The full OCR-only run completed all 100 cases with 0 errors, mean character accuracy 99.3%, and median OCR latency 116 ms. The one main outlier was a small bar-chart case at 64.1%; other categories were at or near 100%. Full evidence and known gaps: [docs/verification.md](docs/verification.md).
+
+## Configuration, Privacy & Current Limits
+
+<details>
+<summary>Full configuration JSON</summary>
+
+Sightloom works with no configuration. Optional JSON is read from, in precedence order:
 
 1. `SIGHTLOOM_CONFIG_JSON` (inline JSON)
 2. `SIGHTLOOM_CONFIG` (path to JSON)
 3. `$PLUGIN_DATA/config.json` when `PLUGIN_DATA` exists
 4. `~/.config/sightloom/config.json`
-
-Example:
 
 ```json
 {
@@ -77,74 +165,32 @@ Example:
 }
 ```
 
-`includeImageAttachments` defaults to true for maximum visual grounding. Set it to false to force a facts-only two-stage prompt when you want to compare speed/accuracy or avoid image attachment overhead. An empty `ocrLanguages` uses Vision automatic language detection. Set explicit BCP-47 identifiers for predictable OCR in multilingual environments. `allowedRoots` defaults to the user home, `/Volumes`, temporary directories, and the server working directory while blocking sensitive credential locations; set narrower roots for stricter deployments.
+- `includeImageAttachments` defaults to `true` for maximum visual grounding. Set it to `false` for a facts-only prompt when you want to compare speed and accuracy or avoid attachment overhead.
+- An empty `ocrLanguages` uses Vision automatic language detection. Set explicit BCP-47 identifiers for predictable OCR in multilingual environments.
+- `allowedRoots` defaults to the user home, `/Volumes`, temporary directories, and the server working directory, while blocking sensitive credential locations. Set narrower roots for stricter deployments.
 
-## Development
+</details>
 
-```sh
-swift build
-swift test
-./Scripts/build-plugin-binary.sh release
-./Scripts/verify.sh
-```
+**Privacy and security**
 
-`./Scripts/verify.sh` runs `swift test` (through `agent-heavyweight` when present), `./bin/sightloom check-availability`, and a stdio MCP smoke test (`initialize`, `tools/list`, `extract_text`). Run `build-plugin-binary.sh release` first so `bin/sightloom` exists.
-
-The package has three products/target layers:
-
-- `SightloomCore`: loading, security checks, perception extraction, language generation, rendering, cache, configuration
-- `SightloomMCP`: MCP tool catalog and stdio server
-- `sightloom`: executable CLI
-
-The Swift Testing suite has 74 tests (62 `SightloomCoreTests` + 12 `SightloomMCPTests`), all fast and deterministic, with no Foundation Models inference:
-
-- Image loading: file, raw base64, and `data:` URL inputs with identical content hashes; invalid, empty, oversized, corrupt, missing, and directory inputs.
-- Security: path allow-listing against custom roots, and blocking of sensitive directories (`.ssh`, `.aws`, `.gnupg`, `.kube`, keychains) even inside an allowed root.
-- Formats: PNG, JPEG, TIFF, and GIF decoding; downscaling to the configured dimension; PDF rendering with page limits; corrupt PDF errors.
-- Rendering: markdown sections for descriptions, UI, answers, comparisons, OCR, fallback, and availability; output truncation.
-- Cache: size-based LRU eviction, recency refresh on read, key order independence, corrupt-entry handling, and cross-mode isolation of attachment-dependent results.
-- Configuration: `SIGHTLOOM_CONFIG_JSON` / `SIGHTLOOM_CONFIG` / `PLUGIN_DATA` precedence, cache directory and allowed-root resolution, and all 14 `SightloomError` descriptions.
-- Perception: dominant colors (solid colors and a two-color split) and Vision OCR on error-dialog, diagram, and mockup benchmark cases; benchmark scoring.
-- MCP: tool schemas (strict `additionalProperties`, annotations, required fields), `extract_text` via base64 and data URLs, caching through `clear_cache`, and tool-error responses for invalid input and unknown tools.
-
-### Benchmark corpus
-
-`Benchmarks/Corpus/benchmark.json` contains 100 deterministic synthetic cases across UI screenshots, mockups, error dialogs, charts, diagrams, handwriting, and photo-like scenes, each with ground-truth text, facts, questions, acceptable answers, and forbidden claims. Regenerate it with `python3 Benchmarks/generate_corpus.py` (a development asset-generation step; the plugin runtime remains pure Swift).
-
-```sh
-# Fast corpus/OCR validation
-sightloom benchmark --ocr-only
-
-# Representative smoke run
-sightloom benchmark --limit 10 --skip-questions
-
-# Full generation + question benchmark
-sightloom benchmark --output Benchmarks/Results/full.json
-```
-
-The current full OCR-only run completed all 100 cases with 0 errors, mean character accuracy 99.3%, and median OCR latency 116 ms. One small bar-chart case was the main outlier at 64.1%; all other categories were at or near 100%.
-
-## Privacy and security properties
-
-- Fully on-device analysis through Apple frameworks; Sightloom itself makes no network calls.
-- Read-only image loading with input-size, type, page-count, batch-count, cache-size, and output-length limits.
-- Path allow-listing plus explicit blocks for credential-oriented locations such as SSH, GnuPG, cloud credentials, Kubernetes config, and keychains.
-- File-backed cache keyed by SHA-256 image content plus tool/parameters; clear it with `clear_cache` or `sightloom clear-cache`.
+- Analysis runs entirely on-device through Apple frameworks. Sightloom makes no network calls.
+- Read-only image loading, with limits on input size, file type, page count, batch count, cache size, and output length.
+- Path allow-listing, plus explicit blocks for SSH, GnuPG, cloud credential, Kubernetes, and keychain locations.
+- File-backed cache keyed by SHA-256 image content plus tool and parameters. Clear it with `clear_cache` or `sightloom clear-cache`.
 - Image contents are not logged by default.
 
-## Current performance and limitations
+**Current performance** (development machine: macOS 27.0.1, Apple Silicon)
 
-Measured on the development machine (macOS 27.0.1, Apple Silicon):
-
-- MCP startup/tool discovery: about 0.05 s after process launch.
+- MCP startup and tool discovery: about 0.05 s after process launch.
 - `check-availability`: about 0.55 s in a fresh CLI process.
-- OCR fixture extraction: about 0.2-0.6 s warm and 95%+ accurate on the included UI fixture.
-- Warm targeted visual question answering: roughly 6-7 s.
-- Warm standard full descriptions: roughly 12-13 s for verbose output.
-- The first real Vision/language request immediately after server launch can take tens of seconds while Apple compiles/loads on-device assets. Sightloom prewarms both Vision and the multimodal model in the background, so an idle warm server is much faster, but the PRD's 3 s median target is **not currently met** on this OS/model generation.
+- OCR extraction: about 0.2–0.6 s warm, with 95%+ accuracy on the included UI fixture.
+- Warm `ask_about_image` (`brief`): roughly 6–7 s. Warm `describe_image` (`standard`): roughly 12–13 s.
+- **Cold start is slow.** The first real Vision or language request after server launch can take tens of seconds while Apple compiles and loads on-device assets. In a live stdio run after a cache clear, first calls took 20–100 s. Sightloom prewarms in the background, so an idle warm server is much faster.
+- The PRD's 3 s median target for end-to-end analysis is **not currently met** on this OS and model generation.
 
-The small 4096-token model context means very complex images, multi-page PDFs, and batches are summarized and capped. Sightloom is not suitable for pixel-perfect visual diffing, exact measurement, or safety-critical interpretation. Results include caveats and should be treated as machine-perception evidence rather than human sight.
+**Limitations**
 
-## Verification evidence
-
-See `docs/verification.md` for the current local verification transcript summary and known gaps.
+- The 4096-token model context means very complex images, multi-page PDFs, and large batches are summarized and capped.
+- Not suitable for pixel-perfect visual diffing, exact measurement, or safety-critical interpretation. Treat results as machine-perception evidence with caveats, not as human sight.
+- The release binary is ad-hoc signed locally. Developer ID signing and notarization are required for broad distribution.
+- Large-image tiling is not implemented; images are downscaled for analysis.
