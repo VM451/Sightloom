@@ -5,6 +5,7 @@
       "args": [
         "serve"
       ],
+      "cwd": ".",
       "description": "Local on-device image descriptions, OCR, UI analysis, and visual question answering."
     }
   }
