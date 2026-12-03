@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 400" width="1200" height="400" role="img" aria-labelledby="hero-title hero-desc">
+  <title id="hero-title">Sightloom on-device image understanding</title>
+  <desc id="hero-desc">A ui-settings screenshot is scanned with an amber OCR highlight and turned into structured evidence: the Save Changes button is blue, verified on-device with zero network calls.</desc>
+  <rect x="0" y="0" width="1200" height="400" rx="20" fill="#0B0F17"/>
+  <rect x="0.75" y="0.75" width="1198.5" height="398.5" rx="19.25" fill="none" stroke="#233044" stroke-width="1.5"/>
+
+  <g font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', sans-serif">
+    <rect x="48" y="56" width="376" height="36" rx="18" fill="#131A26" stroke="#3B82F6" stroke-width="1.5"/>
+    <text x="66" y="80" font-family="ui-monospace, 'SF Mono', Menlo, Monaco, monospace" font-size="18" fill="#3B82F6">MACOS APPLE SILICON · MCP PLUGIN</text>
+
+    <text x="48" y="170" font-size="56" font-weight="700" fill="#F1F5F9">Sightloom</text>
+    <text x="48" y="220" font-size="22" fill="#CBD5E1">On-device image understanding</text>
+    <text x="48" y="250" font-size="22" fill="#CBD5E1">for text-only coding agents.</text>
+
+    <g id="verified-pills">
+      <rect x="48" y="300" width="156" height="36" rx="18" fill="#131A26" stroke="#10B981" stroke-width="1.5"/>
+      <text x="126" y="324" text-anchor="middle" font-size="18" font-weight="600" fill="#F1F5F9">100% On-Device</text>
+      <rect x="216" y="300" width="176" height="36" rx="18" fill="#131A26" stroke="#3B82F6" stroke-width="1.5"/>
+      <text x="304" y="324" text-anchor="middle" font-size="18" font-weight="600" fill="#F1F5F9">74 Tests Passing</text>
+      <rect x="404" y="300" width="120" height="36" rx="18" fill="#131A26" stroke="#F59E0B" stroke-width="1.5"/>
+      <text x="464" y="324" text-anchor="middle" font-size="18" font-weight="600" fill="#F1F5F9">99.3% OCR</text>
+    </g>
+  </g>
+
+  <g fill="none" stroke="#3B82F6" stroke-width="3" stroke-linecap="square">
+    <path d="M580 84 V56 H608"/>
+    <path d="M797 56 H825 V84"/>
+    <path d="M580 300 V328 H608"/>
+    <path d="M797 328 H825 V300"/>
+  </g>
+  <rect x="600" y="76" width="205" height="232" rx="10" fill="#131A26" stroke="#233044" stroke-width="1.5"/>
+  <g font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', sans-serif">
+    <text x="620" y="112" font-size="22" font-weight="700" fill="#F1F5F9">Settings</text>
+    <line x1="616" y1="128" x2="789" y2="128" stroke="#233044" stroke-width="1.5"/>
+    <rect id="scan-highlight" x="604" y="146" width="197" height="32" rx="4" fill="#F59E0B" fill-opacity="0.28" stroke="#F59E0B" stroke-width="1.5"/>
+    <text x="620" y="168" font-size="18" fill="#F1F5F9">Allow Notifications</text>
+    <rect x="620" y="236" width="165" height="40" rx="20" fill="#3B82F6"/>
+    <text x="702.5" y="262" text-anchor="middle" font-size="18" font-weight="700" fill="#FFFFFF">Save Changes</text>
+  </g>
+
+  <path d="M838 192 H860 M852 184 L860 192 L852 200" fill="none" stroke="#3B82F6" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <g id="evidence-card" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', sans-serif">
+    <rect x="872" y="56" width="280" height="272" rx="12" fill="#131A26" stroke="#233044" stroke-width="1.5"/>
+    <text x="896" y="88" font-family="ui-monospace, 'SF Mono', Menlo, Monaco, monospace" font-size="18" fill="#10B981">ask_about_image</text>
+    <line x1="872" y1="104" x2="1152" y2="104" stroke="#233044" stroke-width="1.5"/>
+    <text x="896" y="140" font-size="20" fill="#94A3B8">Answer:</text>
+    <text x="896" y="172" font-size="20" fill="#F1F5F9">Save Changes button</text>
+    <text x="896" y="200" font-size="20" font-weight="700" fill="#F1F5F9">is blue.</text>
+    <line x1="896" y1="226" x2="1128" y2="226" stroke="#233044" stroke-width="1.5"/>
+    <text x="896" y="258" font-size="20" fill="#F59E0B">OCR: 6/6 · 1.00 conf</text>
+    <text x="896" y="290" font-size="20" fill="#10B981">Local · 0 network</text>
+  </g>
+</svg>

@@ -1,0 +1,30 @@
+{
+  "width": 1200,
+  "fps": 30,
+  "duration": 5.0,
+  "colors": 256,
+  "dither": "none",
+  "clip_to_base_alpha": true,
+  "max_size_mb": 2.0,
+  "reveals": [
+    {
+      "id": "scan-highlight",
+      "axis": "x",
+      "start": 0.25,
+      "end": 1.05,
+      "exit": {"start": 4.2, "end": 4.95}
+    }
+  ],
+  "layers": [
+    {
+      "id": "evidence-card",
+      "enter": {"start": 0.45, "end": 1.25, "from": [44, 0]},
+      "exit": {"start": 4.2, "end": 4.95, "to": [24, 0]}
+    },
+    {
+      "id": "verified-pills",
+      "enter": {"start": 0.65, "end": 1.35, "from": [0, 14]},
+      "exit": {"start": 4.2, "end": 4.95, "to": [0, 10]}
+    }
+  ]
+}
