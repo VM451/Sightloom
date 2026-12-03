@@ -3,7 +3,7 @@
 #
 # Registers the Sightloom MCP server (bin/sightloom serve) and its skill /
 # instruction snippets with supported agent harnesses on macOS:
-#   devin, claude, codex, gemini, cursor
+#   devin, claude, codex, antigravity, cursor
 #
 # Idempotent and non-destructive: JSON configs are merged key-by-key,
 # TOML/Markdown additions live inside managed marker blocks, and nothing
@@ -20,7 +20,7 @@ SKILL_SRC="$REPO_ROOT/skills/sightloom/SKILL.md"
 BIN_SRC="$REPO_ROOT/bin/sightloom"
 BIN_DEST="$HOME/.local/bin/sightloom"
 
-ALL_HARNESSES="devin claude codex gemini cursor"
+ALL_HARNESSES="devin claude codex antigravity cursor"
 MCP_FRAG='{"command": "__SIGHTLOOM_BIN__", "args": ["serve"]}'
 
 DRY_RUN=0
@@ -36,14 +36,14 @@ Usage: Scripts/install.sh [--harness NAME]... [--all] [--dry-run] [--project DIR
 Installs the Sightloom MCP server and skill instructions into supported
 agent harnesses. macOS only (Apple Silicon + Apple Intelligence).
 
-Harnesses: devin, claude, codex, gemini, cursor
+Harnesses: devin, claude, codex, antigravity, cursor
 
 Options:
   --harness NAME   Target one harness (repeatable, comma-separated ok)
   --all            Attempt every harness, printing skip reasons
   (default)        Auto-detect installed harnesses and install into each
   --project DIR    Also write project-level config/rules under DIR
-                   (cursor: DIR/.cursor)
+                   (cursor: DIR/.cursor; antigravity: DIR/.agents)
   --dry-run        Print every action without writing anything
   --uninstall      Remove Sightloom entries instead of installing
   -h, --help       Show this help
@@ -185,7 +185,7 @@ def load_json(path):
     return data
 
 
-# --- JSON (gemini settings.json, cursor mcp.json) ---
+# --- JSON (antigravity mcp_config.json, cursor mcp.json) ---
 
 def json_merge(path, binpath):
     fragment_raw = sys.stdin.read()
@@ -323,7 +323,7 @@ def toml_remove(path):
     finish("absent")
 
 
-# --- Markdown instruction blocks (AGENTS.md, GEMINI.md) ---
+# --- Markdown instruction blocks (AGENTS.md) ---
 
 def _md_block(body):
     if not body.endswith("\n"):
@@ -465,6 +465,14 @@ rm_f() {
   fi
 }
 
+rm_rf() {
+  if [ "$DRY_RUN" = "1" ]; then
+    act "[dry-run] rm -rf $1"
+  elif [ -e "$1" ]; then
+    rm -rf "$1" 2>/dev/null || act "warning: could not remove $1"
+  fi
+}
+
 # ---- detection -------------------------------------------------------------
 
 detected() {
@@ -481,9 +489,13 @@ detected() {
       command -v codex >/dev/null 2>&1 && return 0
       [ -d "$HOME/.codex" ] && return 0
       ;;
-    gemini)
-      command -v gemini >/dev/null 2>&1 && return 0
-      [ -d "$HOME/.gemini" ] && return 0
+    antigravity)
+      command -v agy >/dev/null 2>&1 && return 0
+      command -v antigravity >/dev/null 2>&1 && return 0
+      # ~/.gemini/config is Antigravity-specific (plain ~/.gemini is shared
+      # with Gemini CLI and is intentionally not a signal on its own)
+      [ -d "$HOME/.gemini/config" ] && return 0
+      [ -d "/Applications/Antigravity.app" ] && return 0
       ;;
     cursor)
       command -v cursor >/dev/null 2>&1 && return 0
@@ -495,7 +507,7 @@ detected() {
   # --project counts as intent for project-scoped harnesses
   if [ -n "$PROJECT_DIR" ]; then
     case "$1" in
-      cursor) [ -d "$PROJECT_DIR" ] && return 0 ;;
+      cursor|antigravity) [ -d "$PROJECT_DIR" ] && return 0 ;;
     esac
   fi
   return 1
@@ -716,34 +728,115 @@ h_codex_install() {
   record codex installed "MCP + instructions"
 }
 
-h_gemini_install() {
-  need_bin gemini || return 0
-  dir="$HOME/.gemini"
-  settings="$dir/settings.json"
+h_antigravity_install() {
+  need_bin antigravity || return 0
+
+  # Plugin mode: `agy` CLI present → install this repo as an Antigravity
+  # plugin (.antigravity-plugin/plugin.json takes precedence over the root
+  # plugin.json; root mcp_config.json + skills/ are auto-discovered, so the
+  # plugin bundles MCP + skill with no extra config writes).
+  if command -v agy >/dev/null 2>&1; then
+    if [ "$DRY_RUN" = "1" ]; then
+      act "[dry-run] agy plugin list (skip if sightloom already installed)"
+      act "[dry-run] agy plugin install $REPO_ROOT"
+      say antigravity "would install plugin via agy plugin install (covers app + CLI)"
+      record antigravity installed "dry-run"
+      return 0
+    fi
+    if agy plugin list 2>/dev/null | grep -qw 'sightloom'; then
+      say antigravity "already installed (agy plugin list)"
+      record antigravity installed "already installed"
+      return 0
+    fi
+    if agy plugin install "$REPO_ROOT"; then
+      say antigravity "installed plugin via agy plugin install"
+      record antigravity installed "plugin (agy plugin install)"
+    else
+      say antigravity "FAILED: agy plugin install \"$REPO_ROOT\""
+      record antigravity failed "agy plugin install failed"
+    fi
+    if [ -n "$PROJECT_DIR" ]; then
+      say antigravity "note: plugin already covers MCP + skill; --project .agents files skipped in plugin mode"
+    fi
+    return 0
+  fi
+
+  # Config mode: Antigravity app / ~/.gemini/config present but no agy CLI.
+  cfg_dir="$HOME/.gemini/config"
+  cfg_mcp="$cfg_dir/mcp_config.json"
   if [ "$DRY_RUN" = "1" ]; then
-    act "[dry-run] mkdir -p $dir"
-    act "[dry-run] merge mcpServers.sightloom into $settings (other keys preserved)"
-    act "[dry-run] upsert marked sightloom block in $dir/GEMINI.md"
-    say gemini "would install MCP config + GEMINI.md instructions"
-    record gemini installed "dry-run"
+    act "[dry-run] mkdir -p $cfg_dir/skills/sightloom $cfg_dir/rules"
+    act "[dry-run] merge mcpServers.sightloom into $cfg_mcp (other keys preserved)"
+    act "[dry-run] cp $SKILL_SRC -> $cfg_dir/skills/sightloom/SKILL.md"
+    act "[dry-run] cp $INTEGRATIONS/antigravity/rules/sightloom.md -> $cfg_dir/rules/sightloom.md"
+    if [ -n "$PROJECT_DIR" ]; then
+      act "[dry-run] mkdir -p $PROJECT_DIR/.agents/skills/sightloom $PROJECT_DIR/.agents/rules"
+      act "[dry-run] merge mcpServers.sightloom into $PROJECT_DIR/.agents/mcp_config.json"
+      act "[dry-run] cp $SKILL_SRC -> $PROJECT_DIR/.agents/skills/sightloom/SKILL.md"
+      act "[dry-run] cp $INTEGRATIONS/antigravity/rules/sightloom.md -> $PROJECT_DIR/.agents/rules/sightloom.md"
+    fi
+    say antigravity "would install MCP config + skill + rule (config mode)"
+    record antigravity installed "dry-run"
     return 0
   fi
-  mkdir -p "$dir"
-  if out=$(json_merge "$settings"); then
-    say gemini "settings.json: $out"
+
+  mkdir -p "$cfg_dir/skills/sightloom" "$cfg_dir/rules" || {
+    say antigravity "FAILED creating $cfg_dir"
+    record antigravity failed "mkdir $cfg_dir"
+    return 0
+  }
+  if out=$(json_merge "$cfg_mcp"); then
+    say antigravity "mcp_config.json: $out"
   else
-    say gemini "FAILED settings.json update (invalid JSON left untouched)"
-    record gemini failed "settings.json"
+    say antigravity "FAILED mcp_config.json update (invalid JSON left untouched)"
+    record antigravity failed "mcp_config.json"
     return 0
   fi
-  if out=$(md_set "$dir/GEMINI.md" "$INTEGRATIONS/gemini/GEMINI.sightloom.md"); then
-    say gemini "GEMINI.md: $out"
+  if cp "$SKILL_SRC" "$cfg_dir/skills/sightloom/SKILL.md"; then
+    say antigravity "installed skill -> $cfg_dir/skills/sightloom/SKILL.md"
   else
-    say gemini "FAILED GEMINI.md update"
-    record gemini failed "GEMINI.md"
+    say antigravity "FAILED skill copy"
+    record antigravity failed "skill copy"
     return 0
   fi
-  record gemini installed "MCP + instructions"
+  if cp "$INTEGRATIONS/antigravity/rules/sightloom.md" "$cfg_dir/rules/sightloom.md"; then
+    say antigravity "installed rule -> $cfg_dir/rules/sightloom.md"
+  else
+    say antigravity "FAILED rule copy"
+    record antigravity failed "rule copy"
+    return 0
+  fi
+
+  if [ -n "$PROJECT_DIR" ]; then
+    pdir="$PROJECT_DIR/.agents"
+    mkdir -p "$pdir/skills/sightloom" "$pdir/rules" || {
+      say antigravity "FAILED creating $pdir"
+      record antigravity failed "mkdir $pdir"
+      return 0
+    }
+    if out=$(json_merge "$pdir/mcp_config.json"); then
+      say antigravity "project mcp_config.json: $out"
+    else
+      say antigravity "FAILED project mcp_config.json update"
+      record antigravity failed "project mcp_config.json"
+      return 0
+    fi
+    if cp "$SKILL_SRC" "$pdir/skills/sightloom/SKILL.md"; then
+      say antigravity "installed project skill -> $pdir/skills/sightloom/SKILL.md"
+    else
+      say antigravity "FAILED project skill copy"
+      record antigravity failed "project skill copy"
+      return 0
+    fi
+    if cp "$INTEGRATIONS/antigravity/rules/sightloom.md" "$pdir/rules/sightloom.md"; then
+      say antigravity "installed project rule -> $pdir/rules/sightloom.md"
+    else
+      say antigravity "FAILED project rule copy"
+      record antigravity failed "project rule copy"
+      return 0
+    fi
+  fi
+  record antigravity installed "MCP + skill + rule (+ project .agents if --project)"
 }
 
 h_cursor_install() {
@@ -843,27 +936,54 @@ h_codex_uninstall() {
   record codex removed "config + instructions cleaned"
 }
 
-h_gemini_uninstall() {
-  if [ "$DRY_RUN" = "1" ]; then
-    act "[dry-run] json-remove sightloom from $HOME/.gemini/settings.json"
-    act "[dry-run] md-remove sightloom block from $HOME/.gemini/GEMINI.md"
-  else
-    if [ -f "$HOME/.gemini/settings.json" ]; then
-      if out=$(json_remove "$HOME/.gemini/settings.json"); then
-        say gemini "settings.json: $out"
-      else
-        say gemini "FAILED settings.json cleanup"
-      fi
-    fi
-    if [ -f "$HOME/.gemini/GEMINI.md" ]; then
-      if out=$(md_remove "$HOME/.gemini/GEMINI.md"); then
-        say gemini "GEMINI.md: $out"
-      else
-        say gemini "FAILED GEMINI.md cleanup"
-      fi
+h_antigravity_uninstall() {
+  # Plugin mode cleanup (best-effort; agy may be absent on this machine).
+  # Verified against agy 1.5.16: the subcommand is `uninstall`, not `remove`.
+  if command -v agy >/dev/null 2>&1; then
+    if [ "$DRY_RUN" = "1" ]; then
+      act "[dry-run] agy plugin uninstall sightloom"
+    elif agy plugin uninstall sightloom >/dev/null 2>&1; then
+      say antigravity "removed plugin via agy plugin uninstall"
+    else
+      say antigravity "note: 'agy plugin uninstall sightloom' failed or is unavailable — remove the sightloom plugin manually (agy plugin list)"
     fi
   fi
-  record gemini removed "config + instructions cleaned"
+  # Config-mode cleanup — safe no-ops when only the plugin was installed.
+  cfg_dir="$HOME/.gemini/config"
+  if [ "$DRY_RUN" = "1" ]; then
+    act "[dry-run] json-remove sightloom from $cfg_dir/mcp_config.json"
+    act "[dry-run] rm -rf $cfg_dir/skills/sightloom"
+    act "[dry-run] rm -f $cfg_dir/rules/sightloom.md"
+  else
+    if [ -f "$cfg_dir/mcp_config.json" ]; then
+      if out=$(json_remove "$cfg_dir/mcp_config.json"); then
+        say antigravity "mcp_config.json: $out"
+      else
+        say antigravity "FAILED mcp_config.json cleanup"
+      fi
+    fi
+    rm_rf "$cfg_dir/skills/sightloom"
+    rm_f "$cfg_dir/rules/sightloom.md"
+  fi
+  if [ -n "$PROJECT_DIR" ]; then
+    pdir="$PROJECT_DIR/.agents"
+    if [ "$DRY_RUN" = "1" ]; then
+      act "[dry-run] json-remove sightloom from $pdir/mcp_config.json"
+      act "[dry-run] rm -rf $pdir/skills/sightloom"
+      act "[dry-run] rm -f $pdir/rules/sightloom.md"
+    else
+      if [ -f "$pdir/mcp_config.json" ]; then
+        if out=$(json_remove "$pdir/mcp_config.json"); then
+          say antigravity "project mcp_config.json: $out"
+        else
+          say antigravity "FAILED project mcp_config.json cleanup"
+        fi
+      fi
+      rm_rf "$pdir/skills/sightloom"
+      rm_f "$pdir/rules/sightloom.md"
+    fi
+  fi
+  record antigravity removed "plugin/config cleaned"
 }
 
 h_cursor_uninstall() {

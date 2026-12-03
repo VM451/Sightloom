@@ -1,6 +1,8 @@
-## Sightloom — on-device image understanding
+---
+description: On-device image understanding via the Sightloom MCP server — use whenever the user shares an image or asks about visual content you cannot inspect directly.
+---
 
-Sightloom is installed on this machine as a local MCP server (`sightloom`, stdio). It analyzes images fully on-device with Apple Intelligence and Apple Vision — no network calls, no uploads. Its tools:
+Sightloom is installed as a local MCP server (`sightloom`, stdio) that analyzes images fully on-device with Apple Intelligence and Apple Vision — no network calls, no uploads. Its tools:
 
 - `describe_image` — structured description of diagrams, charts, documents, photos, whiteboards, scans.
 - `describe_ui` — UI screenshots, app windows, mockups, error dialogs, layout/components/colors/states.
