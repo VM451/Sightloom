@@ -1,37 +1,37 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 220" width="1200" height="220" role="img" aria-labelledby="harnesses-title harnesses-desc">
   <title id="harnesses-title">Sightloom supported coding-agent platforms</title>
-  <desc id="harnesses-desc">Sightloom works with Devin, Claude Code, Codex, Antigravity, and Cursor through a native plugin, MCP, or agent instructions.</desc>
+  <desc id="harnesses-desc">Sightloom works with Devin, Claude Code, Codex, and Antigravity — each through a native plugin.</desc>
   <rect x="0" y="0" width="1200" height="220" rx="20" fill="#0B0F17"/>
   <rect x="0.75" y="0.75" width="1198.5" height="218.5" rx="19.25" fill="none" stroke="#233044" stroke-width="1.5"/>
   <circle cx="52" cy="40" r="6" fill="#10B981"/>
   <text x="68" y="46" font-family="ui-monospace, 'SF Mono', Menlo, Monaco, monospace" font-size="18" fill="#94A3B8">WORKS WITH · ONE-COMMAND INSTALL · MCP + SKILL</text>
   <g>
-    <rect x="40" y="72" width="208" height="120" rx="12" fill="#131A26" stroke="#233044" stroke-width="1.5"/>
-    <g transform="translate(126.250 88.000) scale(0.500000)">
+    <rect x="30" y="72" width="240" height="120" rx="12" fill="#131A26" stroke="#233044" stroke-width="1.5"/>
+    <g transform="translate(132.250 88.000) scale(0.500000)">
       <path d="M33.1189 32.7527C30.5321 31.2671 27.3324 31.2671 24.7353 32.7527L18.045 36.6068C17.8268 36.7211 17.5983 36.825 17.3594 36.8873C17.3074 36.9081 17.2659 36.9185 17.2139 36.9185C16.9854 36.9704 16.7464 37.0016 16.5179 37.012H16.4867C16.4867 37.012 16.4348 37.012 16.414 37.0016C16.1958 37.0016 15.9881 36.9704 15.7699 36.9185C15.7387 36.9185 15.6972 36.9081 15.6556 36.8873C15.4271 36.825 15.2089 36.7315 15.0011 36.6172C14.9804 36.6068 14.9492 36.5964 14.9388 36.586L1.55829 28.8881C0.602539 28.3375 0.0103886 27.3194 0.0103886 26.2182V10.8015C0.0103886 9.68997 0.602539 8.66149 1.55829 8.12129L14.9388 0.412947C15.8946 -0.137649 17.0789 -0.137649 18.0346 0.412947L31.4151 8.12129C31.4151 8.12129 31.4463 8.15245 31.4671 8.15245C31.6748 8.26673 31.8722 8.42256 32.0384 8.58877C32.0696 8.61994 32.0904 8.64072 32.1112 8.67188C32.2566 8.82771 32.3917 9.00432 32.5059 9.19131C32.5267 9.22248 32.5371 9.24326 32.5579 9.28481C32.6721 9.49258 32.7656 9.70035 32.828 9.93929C32.8488 9.99123 32.8591 10.0328 32.8591 10.0847C32.9111 10.3133 32.9526 10.5626 32.9526 10.8119V18.5203C32.9526 21.4914 34.5525 24.2652 37.1392 25.7507C39.726 27.2363 42.9257 27.2363 45.5228 25.7507L52.2131 21.8966C52.4313 21.7823 52.6598 21.6784 52.8988 21.6161C52.9507 21.5953 52.9922 21.5849 53.0442 21.5849C53.2727 21.533 53.5117 21.5018 53.7402 21.4914H53.8441C54.0727 21.4914 54.2804 21.5226 54.4986 21.5745C54.5298 21.5745 54.5713 21.5849 54.6025 21.5953C54.831 21.6576 55.0492 21.7511 55.2674 21.8654C55.2881 21.8758 55.3193 21.8862 55.3297 21.8966L68.7102 29.6049C69.666 30.1555 70.2581 31.1736 70.2581 32.2748V47.6915C70.2581 48.7927 69.6763 49.8211 68.7102 50.3613L55.3297 58.0697C55.3297 58.0697 55.2777 58.0904 55.2674 58.1008C55.0492 58.2151 54.8414 58.3086 54.6025 58.3709C54.5713 58.3813 54.5298 58.3917 54.4882 58.4021C54.27 58.4541 54.0623 58.4748 53.8441 58.4852C53.8129 58.4852 53.7922 58.4956 53.7714 58.4956H53.7402C53.5117 58.4956 53.2727 58.4644 53.0442 58.4021C52.9922 58.3917 52.9507 58.3709 52.8988 58.3709C52.6702 58.3086 52.4417 58.2151 52.2131 58.0905L45.5228 54.2363C42.9361 52.7507 39.7364 52.7507 37.1496 54.2363C34.5733 55.7218 32.963 58.4956 32.963 61.4771V69.1855C32.963 69.4348 32.9319 69.6737 32.8695 69.9127C32.8591 69.9646 32.8488 70.0166 32.8384 70.0581C32.776 70.2867 32.6825 70.5048 32.5683 70.7126C32.5475 70.7438 32.5371 70.7645 32.5059 70.8061C32.3917 70.9931 32.267 71.1697 32.1008 71.3255C32.0696 71.3567 32.0488 71.3775 32.0281 71.4086C31.8618 71.5749 31.6645 71.7203 31.4567 71.845C31.4359 71.8553 31.4255 71.8761 31.4047 71.8761L18.0242 79.5845C17.5463 79.865 17.0061 80 16.4763 80C15.9465 80 15.4063 79.8546 14.9284 79.5845L1.5479 71.8761C0.59215 71.3255 0 70.3074 0 69.2063V53.7896C0 52.6884 0.581762 51.6599 1.5479 51.1197L14.9284 43.4114C14.9284 43.4114 14.9804 43.3906 14.9908 43.3802C15.2089 43.2659 15.4167 43.1724 15.6452 43.1101C15.6764 43.1101 15.7076 43.1101 15.7491 43.0893C15.9673 43.0374 16.1854 43.0062 16.4036 43.0062H16.5075C16.736 43.0062 16.975 43.0374 17.2035 43.0997C17.2555 43.1101 17.297 43.1309 17.3386 43.1309C17.5671 43.1932 17.7957 43.2867 18.0242 43.4114L24.7145 47.2655C27.2909 48.7511 30.5009 48.7511 33.0877 47.2655C35.6641 45.78 37.2743 43.0062 37.2743 40.0247C37.2743 37.0431 35.6745 34.2798 33.0877 32.7838V32.7527H33.1085H33.1189Z" fill="#F1F5F9"/>
     </g>
-    <text x="144" y="162" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', sans-serif" font-size="22" font-weight="700" fill="#F1F5F9">Devin</text>
-    <text x="144" y="186" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', sans-serif" font-size="18" fill="#94A3B8">Native Plugin</text>
+    <text x="150" y="162" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', sans-serif" font-size="22" font-weight="700" fill="#F1F5F9">Devin</text>
+    <text x="150" y="186" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', sans-serif" font-size="18" fill="#94A3B8">Native Plugin</text>
   </g>
   <g>
-    <rect x="268" y="72" width="208" height="120" rx="12" fill="#131A26" stroke="#233044" stroke-width="1.5"/>
-    <g transform="translate(352.000 88.000) scale(1.666667)">
+    <rect x="330" y="72" width="240" height="120" rx="12" fill="#131A26" stroke="#233044" stroke-width="1.5"/>
+    <g transform="translate(430.000 88.000) scale(1.666667)">
       <path fill="#D97757" d="M21 10.5h3v3h-3v3h-1.5v3H18v-3h-1.5v3H15v-3H9v3H7.5v-3H6v3H4.5v-3H3v-3H0v-3h3v-6h18Zm-15 0h1.5v-3H6Zm10.5 0H18v-3h-1.5z"/>
     </g>
-    <text x="372" y="162" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', sans-serif" font-size="22" font-weight="700" fill="#F1F5F9">Claude Code</text>
-    <text x="372" y="186" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', sans-serif" font-size="18" fill="#94A3B8">Native Plugin</text>
+    <text x="450" y="162" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', sans-serif" font-size="22" font-weight="700" fill="#F1F5F9">Claude Code</text>
+    <text x="450" y="186" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', sans-serif" font-size="18" fill="#94A3B8">Native Plugin</text>
   </g>
   <g>
-    <rect x="496" y="72" width="208" height="120" rx="12" fill="#131A26" stroke="#233044" stroke-width="1.5"/>
-    <g transform="translate(560.351 57.123) scale(0.140351)">
+    <rect x="630" y="72" width="240" height="120" rx="12" fill="#131A26" stroke="#233044" stroke-width="1.5"/>
+    <g transform="translate(710.351 57.123) scale(0.140351)">
       <path d="M249.176 323.434V298.276C249.176 296.158 249.971 294.569 251.825 293.509L302.406 264.381C309.29 260.409 317.5 258.555 325.973 258.555C357.75 258.555 377.877 283.185 377.877 309.399C377.877 311.253 377.877 313.371 377.611 315.49L325.178 284.771C322.001 282.919 318.822 282.919 315.645 284.771L249.176 323.434ZM367.283 421.415V361.301C367.283 357.592 365.694 354.945 362.516 353.092L296.048 314.43L317.763 301.982C319.617 300.925 321.206 300.925 323.058 301.982L373.639 331.112C388.205 339.586 398.003 357.592 398.003 375.069C398.003 395.195 386.087 413.733 367.283 421.412V421.415ZM233.553 368.452L211.838 355.742C209.986 354.684 209.19 353.095 209.19 350.975V292.718C209.19 264.383 230.905 242.932 260.301 242.932C271.423 242.932 281.748 246.641 290.49 253.26L238.321 283.449C235.146 285.303 233.555 287.951 233.555 291.659V368.455L233.553 368.452ZM280.292 395.462L249.176 377.985V340.913L280.292 323.436L311.407 340.913V377.985L280.292 395.462ZM300.286 475.968C289.163 475.968 278.837 472.259 270.097 465.64L322.264 435.449C325.441 433.597 327.03 430.949 327.03 427.239V350.445L349.011 363.155C350.865 364.213 351.66 365.802 351.66 367.922V426.179C351.66 454.514 329.679 475.965 300.286 475.965V475.968ZM237.525 416.915L186.944 387.785C172.378 379.31 162.582 361.305 162.582 343.827C162.582 323.436 174.763 305.164 193.563 297.485V357.861C193.563 361.571 195.154 364.217 198.33 366.071L264.535 404.467L242.82 416.915C240.967 417.972 239.377 417.972 237.525 416.915ZM234.614 460.343C204.689 460.343 182.71 437.833 182.71 410.028C182.71 407.91 182.976 405.792 183.238 403.672L235.405 433.863C238.582 435.715 241.763 435.715 244.938 433.863L311.407 395.466V420.622C311.407 422.742 310.612 424.331 308.758 425.389L258.179 454.519C251.293 458.491 243.083 460.343 234.611 460.343H234.614ZM300.286 491.854C332.329 491.854 359.073 469.082 365.167 438.892C394.825 431.211 413.892 403.406 413.892 375.073C413.892 356.535 405.948 338.529 391.648 325.552C392.972 319.991 393.766 314.43 393.766 308.87C393.766 271.003 363.048 242.666 327.562 242.666C320.413 242.666 313.528 243.723 306.644 246.109C294.725 234.457 278.307 227.042 260.301 227.042C228.258 227.042 201.513 249.815 195.42 280.004C165.761 287.685 146.694 315.49 146.694 343.824C146.694 362.362 154.638 380.368 168.938 393.344C167.613 398.906 166.819 404.467 166.819 410.027C166.819 447.894 197.538 476.231 233.024 476.231C240.172 476.231 247.058 475.173 253.943 472.788C265.859 484.441 282.278 491.854 300.286 491.854Z" fill="#F1F5F9"/>
     </g>
-    <text x="600" y="162" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', sans-serif" font-size="22" font-weight="700" fill="#F1F5F9">Codex</text>
-    <text x="600" y="186" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', sans-serif" font-size="18" fill="#94A3B8">MCP + AGENTS</text>
+    <text x="750" y="162" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', sans-serif" font-size="22" font-weight="700" fill="#F1F5F9">Codex</text>
+    <text x="750" y="186" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', sans-serif" font-size="18" fill="#94A3B8">Native Plugin</text>
   </g>
   <g>
-    <rect x="724" y="72" width="208" height="120" rx="12" fill="#131A26" stroke="#233044" stroke-width="1.5"/>
-    <g transform="translate(799.057 78.894) scale(0.325203)">
+    <rect x="930" y="72" width="240" height="120" rx="12" fill="#131A26" stroke="#233044" stroke-width="1.5"/>
+    <g transform="translate(1021.057 78.894) scale(0.325203)">
       <defs>
       <clipPath id="agClip"><path d="M144.248 149.062C151.748 154.688 162.998 150.938 152.685 140.625C121.748 110.625 128.31 28.125 89.8727 28.125C51.4352 28.125 57.9977 110.625 27.0602 140.625C15.8102 151.875 27.9977 154.688 35.4977 149.062C64.5602 129.375 62.6852 94.6875 89.8727 94.6875C117.06 94.6875 115.185 129.375 144.248 149.062Z"/></clipPath>
       <radialGradient id="ag0" gradientUnits="objectBoundingBox" cx="0.5" cy="0.5" r="0.85"><stop offset="0" stop-color="#FFE432"/><stop offset="0.45" stop-color="#FFE432" stop-opacity="0.95"/><stop offset="0.75" stop-color="#FFE432" stop-opacity="0.55"/><stop offset="1" stop-color="#FFE432" stop-opacity="0"/></radialGradient>
@@ -61,15 +61,7 @@
       <ellipse cx="37.848" cy="46.0346" rx="38.1008" ry="22.1575" transform="rotate(112.516 37.848 46.0346)" fill="url(#ag10)"/>
       </g>
     </g>
-    <text x="828" y="162" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', sans-serif" font-size="22" font-weight="700" fill="#F1F5F9">Antigravity</text>
-    <text x="828" y="186" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', sans-serif" font-size="18" fill="#94A3B8">Native Plugin</text>
-  </g>
-  <g>
-    <rect x="952" y="72" width="208" height="120" rx="12" fill="#131A26" stroke="#233044" stroke-width="1.5"/>
-    <g transform="translate(1036.000 88.000) scale(1.666667)">
-      <path fill="#F1F5F9" d="M11.503.131 1.891 5.678a.84.84 0 0 0-.42.726v11.188c0 .3.162.575.42.724l9.609 5.55a1 1 0 0 0 .998 0l9.61-5.55a.84.84 0 0 0 .42-.724V6.404a.84.84 0 0 0-.42-.726L12.497.131a1.01 1.01 0 0 0-.996 0M2.657 6.338h18.55c.263 0 .43.287.297.515L12.23 22.918c-.062.107-.229.064-.229-.06V12.335a.59.59 0 0 0-.295-.51l-9.11-5.257c-.109-.063-.064-.23.061-.23"/>
-    </g>
-    <text x="1056" y="162" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', sans-serif" font-size="22" font-weight="700" fill="#F1F5F9">Cursor</text>
-    <text x="1056" y="186" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', sans-serif" font-size="18" fill="#94A3B8">MCP + Rules</text>
+    <text x="1050" y="162" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', sans-serif" font-size="22" font-weight="700" fill="#F1F5F9">Antigravity</text>
+    <text x="1050" y="186" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', sans-serif" font-size="18" fill="#94A3B8">Native Plugin</text>
   </g>
 </svg>

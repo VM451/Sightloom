@@ -8,10 +8,10 @@
 
 <p align="center"><sub>Static fallback: <a href="./assets/readme/hero.svg">assets/readme/hero.svg</a></sub></p>
 
-Sightloom is a local plugin and stdio MCP server for macOS Apple Silicon coding agents — Devin, Claude Code, Codex, Antigravity, and Cursor. It gives text-only coding models structured visual evidence from screenshots, UI mockups, diagrams, and documents, using Apple Foundation Models and Apple Vision entirely on-device. Coding agents that cannot see pixels get grounded facts instead of guesses, and no image, extracted text, or description ever leaves the machine.
+Sightloom is a local plugin and stdio MCP server for macOS Apple Silicon coding agents — Devin, Claude Code, Codex, and Antigravity — each with a native plugin where the harness supports one. It gives text-only coding models structured visual evidence from screenshots, UI mockups, diagrams, and documents, using Apple Foundation Models and Apple Vision entirely on-device. Coding agents that cannot see pixels get grounded facts instead of guesses, and no image, extracted text, or description ever leaves the machine.
 
 <p align="center">
-  <img src="./assets/readme/harnesses.svg" width="100%" alt="Supported coding-agent platforms: Devin, Claude Code, Codex, Antigravity, and Cursor">
+  <img src="./assets/readme/harnesses.svg" width="100%" alt="Supported coding-agent platforms: Devin, Claude Code, Codex, and Antigravity">
 </p>
 
 ## See It Work (Real Output)
@@ -71,18 +71,17 @@ The universal installer detects which harnesses are present and registers Sightl
 ./Scripts/install.sh --all                    # attempt every harness, printing skip reasons
 ./Scripts/install.sh --dry-run                # preview every action without writing
 ./Scripts/install.sh --uninstall              # remove everything the installer added
-./Scripts/install.sh --harness cursor --project /path/to/project   # also write project rules
+./Scripts/install.sh --harness codex --project /path/to/project    # also write project AGENTS.md
 ```
 
 | Harness | Install |
 | --- | --- |
 | Devin | `./Scripts/install.sh --harness devin` or `devin plugins install VM451/Sightloom` |
 | Claude Code | `./Scripts/install.sh --harness claude` (also ships `.claude-plugin/plugin.json` for plugin mode) |
-| Codex | `./Scripts/install.sh --harness codex` |
+| Codex | `./Scripts/install.sh --harness codex` — adds the Sightloom marketplace via `codex plugin marketplace add VM451/Sightloom`; install the plugin via `/plugins` in Codex CLI or the Plugins Directory in the ChatGPT desktop app (falls back to `config.toml` + `AGENTS.md` merge when the `codex` CLI is absent; `--project DIR` also writes project `AGENTS.md`) |
 | Antigravity | `./Scripts/install.sh --harness antigravity` (covers the Antigravity app + `agy` CLI; or `agy plugin install .` / `agy plugin validate --strict .`; `--project DIR` adds `.agents/` files) |
-| Cursor | `./Scripts/install.sh --harness cursor` (`--project DIR` adds `.cursor/rules`) |
 
-The installer copies the release binary to `~/.local/bin/sightloom` (building it first if `bin/sightloom` is missing) and points each harness's MCP config at it. For Devin and Claude Code plugin mode it uses the repo-relative `./bin/sightloom` instead.
+The installer copies the release binary to `~/.local/bin/sightloom` (building it first if `bin/sightloom` is missing) and points each harness's MCP config at it. Plugin modes (Devin, Claude Code, Codex, Antigravity) use the repo-relative `./bin/sightloom` shipped in this repository instead.
 
 Or install just the Devin plugin directly:
 
