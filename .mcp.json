@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "sightloom": {
+      "command": "./bin/sightloom",
+      "args": [
+        "serve"
+      ],
+      "description": "Local on-device image descriptions, OCR, UI analysis, and visual question answering."
+    }
+  }
+}
