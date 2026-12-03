@@ -1,0 +1,27 @@
+{
+  "name": "sightloom",
+  "version": "0.1.0",
+  "description": "On-device image understanding for text-only coding agents using Apple Intelligence and Vision.",
+  "author": {
+    "name": "VM451"
+  },
+  "homepage": "https://github.com/VM451/Sightloom",
+  "repository": "https://github.com/VM451/Sightloom",
+  "keywords": [
+    "vision",
+    "apple-intelligence",
+    "mcp",
+    "ocr",
+    "ui",
+    "privacy"
+  ],
+  "mcpServers": {
+    "sightloom": {
+      "command": "${CLAUDE_PLUGIN_ROOT}/bin/sightloom",
+      "args": [
+        "serve"
+      ],
+      "description": "Local on-device image descriptions, OCR, UI analysis, and visual question answering."
+    }
+  }
+}

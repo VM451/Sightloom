@@ -2,6 +2,8 @@
   "name": "sightloom",
   "version": "0.1.0",
   "description": "On-device image understanding for text-only coding agents using Apple Intelligence and Vision.",
+  "homepage": "https://github.com/VM451/Sightloom",
+  "repository": "https://github.com/VM451/Sightloom",
   "platforms": [
     "local"
   ],
