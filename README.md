@@ -8,10 +8,10 @@
 
 <p align="center"><sub>Static fallback: <a href="./assets/readme/hero.svg">assets/readme/hero.svg</a></sub></p>
 
-Sightloom is a local plugin and stdio MCP server for macOS Apple Silicon coding agents — Devin, Claude Code, Codex, Gemini CLI, and Cursor. It gives text-only coding models structured visual evidence from screenshots, UI mockups, diagrams, and documents, using Apple Foundation Models and Apple Vision entirely on-device. Coding agents that cannot see pixels get grounded facts instead of guesses, and no image, extracted text, or description ever leaves the machine.
+Sightloom is a local plugin and stdio MCP server for macOS Apple Silicon coding agents — Devin, Claude Code, Codex, Antigravity, and Cursor. It gives text-only coding models structured visual evidence from screenshots, UI mockups, diagrams, and documents, using Apple Foundation Models and Apple Vision entirely on-device. Coding agents that cannot see pixels get grounded facts instead of guesses, and no image, extracted text, or description ever leaves the machine.
 
 <p align="center">
-  <img src="./assets/readme/harnesses.svg" width="100%" alt="Supported coding-agent platforms: Devin, Claude Code, Codex, Gemini CLI, and Cursor">
+  <img src="./assets/readme/harnesses.svg" width="100%" alt="Supported coding-agent platforms: Devin, Claude Code, Codex, Antigravity, and Cursor">
 </p>
 
 ## See It Work (Real Output)
@@ -79,7 +79,7 @@ The universal installer detects which harnesses are present and registers Sightl
 | Devin | `./Scripts/install.sh --harness devin` or `devin plugins install VM451/Sightloom` |
 | Claude Code | `./Scripts/install.sh --harness claude` (also ships `.claude-plugin/plugin.json` for plugin mode) |
 | Codex | `./Scripts/install.sh --harness codex` |
-| Gemini CLI | `./Scripts/install.sh --harness gemini` |
+| Antigravity | `./Scripts/install.sh --harness antigravity` (covers the Antigravity app + `agy` CLI; or `agy plugin install .` / `agy plugin validate --strict .`; `--project DIR` adds `.agents/` files) |
 | Cursor | `./Scripts/install.sh --harness cursor` (`--project DIR` adds `.cursor/rules`) |
 
 The installer copies the release binary to `~/.local/bin/sightloom` (building it first if `bin/sightloom` is missing) and points each harness's MCP config at it. For Devin and Claude Code plugin mode it uses the repo-relative `./bin/sightloom` instead.
