@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" width="1200" height="320" role="img" aria-labelledby="arch-title arch-desc">
+  <title id="arch-title">Sightloom on-device pipeline</title>
+  <desc id="arch-desc">Four stages inside an on-device macOS sandbox: image input, a Swift stdio MCP server, Apple Intelligence with Vision OCR and layout, and structured evidence with a SHA-256 LRU cache. No network calls.</desc>
+  <rect x="0" y="0" width="1200" height="320" rx="20" fill="#0B0F17"/>
+  <rect x="0.75" y="0.75" width="1198.5" height="318.5" rx="19.25" fill="none" stroke="#233044" stroke-width="1.5"/>
+
+  <g font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', sans-serif">
+    <circle cx="52" cy="48" r="6" fill="#10B981"/>
+    <text x="68" y="54" font-family="ui-monospace, 'SF Mono', Menlo, Monaco, monospace" font-size="18" fill="#94A3B8">ON-DEVICE PIPELINE · ZERO NETWORK CALLS</text>
+
+    <rect x="40" y="80" width="1120" height="216" rx="16" fill="none" stroke="#10B981" stroke-width="1.5" stroke-dasharray="8 6"/>
+    <text x="64" y="112" font-family="ui-monospace, 'SF Mono', Menlo, Monaco, monospace" font-size="18" fill="#10B981">On-Device macOS Sandbox</text>
+
+    <rect x="64" y="136" width="231" height="148" rx="12" fill="#131A26" stroke="#233044" stroke-width="1.5"/>
+    <text x="82" y="170" font-size="22" font-weight="700" fill="#F1F5F9">Input</text>
+    <text x="82" y="224" font-size="18" fill="#94A3B8">PNG · JPEG · HEIC</text>
+    <text x="82" y="252" font-size="18" fill="#94A3B8">PDF · Path or Base64</text>
+
+    <rect x="343" y="136" width="231" height="148" rx="12" fill="#131A26" stroke="#233044" stroke-width="1.5"/>
+    <text x="361" y="170" font-size="22" font-weight="700" fill="#F1F5F9">MCP Server</text>
+    <text x="361" y="224" font-size="18" fill="#94A3B8">Swift · stdio</text>
+    <text x="361" y="252" font-size="18" fill="#94A3B8">7 Local MCP Tools</text>
+
+    <rect x="622" y="136" width="231" height="148" rx="12" fill="#131A26" stroke="#3B82F6" stroke-width="1.5"/>
+    <text x="640" y="170" font-size="22" font-weight="700" fill="#F1F5F9">Apple</text>
+    <text x="640" y="194" font-size="22" font-weight="700" fill="#F1F5F9">Intelligence</text>
+    <text x="640" y="224" font-size="18" fill="#94A3B8">Foundation Models</text>
+    <text x="640" y="252" font-size="18" fill="#94A3B8">Vision OCR + Layout</text>
+
+    <rect x="901" y="136" width="231" height="148" rx="12" fill="#131A26" stroke="#233044" stroke-width="1.5"/>
+    <text x="919" y="170" font-size="22" font-weight="700" fill="#F1F5F9">Evidence +</text>
+    <text x="919" y="194" font-size="22" font-weight="700" fill="#F1F5F9">Cache</text>
+    <text x="919" y="224" font-size="18" fill="#94A3B8">Structured Markdown</text>
+    <text x="919" y="252" font-size="18" fill="#94A3B8">SHA-256 LRU Cache</text>
+  </g>
+
+  <g fill="none" stroke="#3B82F6" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M299 210 H321 M313 202 L321 210 L313 218"/>
+    <path d="M578 210 H600 M592 202 L600 210 L592 218"/>
+    <path d="M857 210 H879 M871 202 L879 210 L871 218"/>
+  </g>
+</svg>
