@@ -3,7 +3,7 @@
 #
 # Registers the Sightloom MCP server (bin/sightloom serve) and its skill /
 # instruction snippets with supported agent harnesses on macOS:
-#   devin, claude, codex, antigravity, cursor
+#   devin, claude, codex, antigravity
 #
 # Idempotent and non-destructive: JSON configs are merged key-by-key,
 # TOML/Markdown additions live inside managed marker blocks, and nothing
@@ -20,7 +20,7 @@ SKILL_SRC="$REPO_ROOT/skills/sightloom/SKILL.md"
 BIN_SRC="$REPO_ROOT/bin/sightloom"
 BIN_DEST="$HOME/.local/bin/sightloom"
 
-ALL_HARNESSES="devin claude codex antigravity cursor"
+ALL_HARNESSES="devin claude codex antigravity"
 MCP_FRAG='{"command": "__SIGHTLOOM_BIN__", "args": ["serve"]}'
 
 DRY_RUN=0
@@ -36,14 +36,14 @@ Usage: Scripts/install.sh [--harness NAME]... [--all] [--dry-run] [--project DIR
 Installs the Sightloom MCP server and skill instructions into supported
 agent harnesses. macOS only (Apple Silicon + Apple Intelligence).
 
-Harnesses: devin, claude, codex, antigravity, cursor
+Harnesses: devin, claude, codex, antigravity
 
 Options:
   --harness NAME   Target one harness (repeatable, comma-separated ok)
   --all            Attempt every harness, printing skip reasons
   (default)        Auto-detect installed harnesses and install into each
   --project DIR    Also write project-level config/rules under DIR
-                   (cursor: DIR/.cursor; antigravity: DIR/.agents)
+                   (antigravity: DIR/.agents; codex: DIR/AGENTS.md)
   --dry-run        Print every action without writing anything
   --uninstall      Remove Sightloom entries instead of installing
   -h, --help       Show this help
@@ -185,7 +185,7 @@ def load_json(path):
     return data
 
 
-# --- JSON (antigravity mcp_config.json, cursor mcp.json) ---
+# --- JSON (antigravity mcp_config.json) ---
 
 def json_merge(path, binpath):
     fragment_raw = sys.stdin.read()
@@ -497,17 +497,11 @@ detected() {
       [ -d "$HOME/.gemini/config" ] && return 0
       [ -d "/Applications/Antigravity.app" ] && return 0
       ;;
-    cursor)
-      command -v cursor >/dev/null 2>&1 && return 0
-      command -v cursor-agent >/dev/null 2>&1 && return 0
-      [ -d "$HOME/.cursor" ] && return 0
-      [ -d "/Applications/Cursor.app" ] && return 0
-      ;;
   esac
   # --project counts as intent for project-scoped harnesses
   if [ -n "$PROJECT_DIR" ]; then
     case "$1" in
-      cursor|antigravity) [ -d "$PROJECT_DIR" ] && return 0 ;;
+      codex|antigravity) [ -d "$PROJECT_DIR" ] && return 0 ;;
     esac
   fi
   return 1
@@ -688,17 +682,68 @@ h_claude_install() {
   fi
 }
 
+# Writes the marked sightloom instruction block into a project AGENTS.md.
+# Codex reads AGENTS.md at the project root, so --project DIR upserts there.
+codex_project_agents() {
+  [ -n "$PROJECT_DIR" ] || return 0
+  if [ "$DRY_RUN" = "1" ]; then
+    act "[dry-run] upsert marked sightloom block in $PROJECT_DIR/AGENTS.md"
+    return 0
+  fi
+  if out=$(py md-set "$PROJECT_DIR/AGENTS.md" "$INTEGRATIONS/codex/AGENTS.sightloom.md"); then
+    say codex "project AGENTS.md: $out"
+  else
+    say codex "FAILED project AGENTS.md update"
+    record codex failed "project AGENTS.md"
+  fi
+}
+
 h_codex_install() {
   need_bin codex || return 0
   cfg_dir="$HOME/.codex"
+
+  # Primary path: codex CLI on PATH with plugin-marketplace support → add the
+  # Sightloom marketplace; the plugin itself is installed via /plugins (or the
+  # desktop Plugins Directory). No config.toml write here — the plugin's own
+  # mcp.json would otherwise double-register the MCP server.
+  if command -v codex >/dev/null 2>&1; then
+    if [ "$DRY_RUN" = "1" ]; then
+      act "[dry-run] codex plugin marketplace list (skip add if 'sightloom' already listed)"
+      act "[dry-run] codex plugin marketplace add VM451/Sightloom"
+      codex_project_agents
+      say codex "would add the Sightloom marketplace via codex plugin marketplace add"
+      record codex installed "dry-run"
+      return 0
+    fi
+    if list_out=$(codex plugin marketplace list 2>/dev/null); then
+      marketplace_ready=""
+      if printf '%s\n' "$list_out" | grep -Eq '(^|[[:space:]])sightloom([[:space:]]|$)'; then
+        say codex "marketplace 'sightloom' already added"
+        marketplace_ready=1
+      elif codex plugin marketplace add VM451/Sightloom; then
+        say codex "added marketplace VM451/Sightloom"
+        marketplace_ready=1
+      else
+        say codex "codex plugin marketplace add failed — falling back to config files"
+      fi
+      if [ -n "$marketplace_ready" ]; then
+        say codex "note: install Sightloom via /plugins in Codex CLI or the Plugins Directory in the ChatGPT desktop app (CLI: codex plugin add sightloom --marketplace sightloom)"
+        codex_project_agents
+        record codex installed "marketplace (+ project AGENTS.md if --project)"
+        return 0
+      fi
+    else
+      say codex "codex CLI has no 'plugin marketplace' support — falling back to config files"
+    fi
+  fi
+
+  # Fallback path: no codex CLI, an older CLI without marketplaces, or a failed
+  # marketplace add → merge config.toml + AGENTS.md directly.
   if [ "$DRY_RUN" = "1" ]; then
     act "[dry-run] mkdir -p $cfg_dir"
     act "[dry-run] upsert marked sightloom block in $cfg_dir/AGENTS.md"
-    if command -v codex >/dev/null 2>&1; then
-      act "[dry-run] codex mcp add sightloom -- $BIN_DEST serve (fallback: append [mcp_servers.sightloom])"
-    else
-      act "[dry-run] append [mcp_servers.sightloom] to $cfg_dir/config.toml if absent"
-    fi
+    act "[dry-run] append [mcp_servers.sightloom] to $cfg_dir/config.toml if absent"
+    codex_project_agents
     say codex "would install MCP config + AGENTS.md instructions"
     record codex installed "dry-run"
     return 0
@@ -709,15 +754,7 @@ h_codex_install() {
     && say codex "AGENTS.md: $md_out" \
     || { say codex "FAILED AGENTS.md update"; record codex failed "AGENTS.md"; return 0; }
 
-  if command -v codex >/dev/null 2>&1; then
-    if codex mcp add sightloom -- "$BIN_DEST" serve 2>/dev/null \
-       || codex mcp add sightloom "$BIN_DEST" serve 2>/dev/null; then
-      say codex "registered MCP server via codex mcp add"
-    else
-      say codex "codex mcp add failed — falling back to config.toml"
-    fi
-  fi
-  # config.toml is the authoritative write either way (idempotent if the CLI already added it)
+  # config.toml is the authoritative write (idempotent)
   if toml_out=$(toml_ensure "$cfg_dir/config.toml" "$INTEGRATIONS/codex/config.toml.snippet"); then
     say codex "config.toml: $toml_out"
   else
@@ -725,7 +762,8 @@ h_codex_install() {
     record codex failed "config.toml"
     return 0
   fi
-  record codex installed "MCP + instructions"
+  codex_project_agents
+  record codex installed "MCP + instructions (+ project AGENTS.md if --project)"
 }
 
 h_antigravity_install() {
@@ -839,51 +877,6 @@ h_antigravity_install() {
   record antigravity installed "MCP + skill + rule (+ project .agents if --project)"
 }
 
-h_cursor_install() {
-  need_bin cursor || return 0
-  dir="$HOME/.cursor"
-  if [ "$DRY_RUN" = "1" ]; then
-    act "[dry-run] mkdir -p $dir"
-    act "[dry-run] merge mcpServers.sightloom into $dir/mcp.json (other keys preserved)"
-  else
-    mkdir -p "$dir"
-    if out=$(json_merge "$dir/mcp.json"); then
-      say cursor "mcp.json: $out"
-    else
-      say cursor "FAILED mcp.json update (invalid JSON left untouched)"
-      record cursor failed "mcp.json"
-      return 0
-    fi
-  fi
-  if [ -n "$PROJECT_DIR" ]; then
-    pdir="$PROJECT_DIR/.cursor"
-    if [ "$DRY_RUN" = "1" ]; then
-      act "[dry-run] mkdir -p $pdir/rules"
-      act "[dry-run] merge mcpServers.sightloom into $pdir/mcp.json"
-      act "[dry-run] cp $INTEGRATIONS/cursor/rules/sightloom.mdc -> $pdir/rules/sightloom.mdc"
-    else
-      mkdir -p "$pdir/rules"
-      if out=$(json_merge "$pdir/mcp.json"); then
-        say cursor "project mcp.json: $out"
-      else
-        say cursor "FAILED project mcp.json update"
-        record cursor failed "project mcp.json"
-        return 0
-      fi
-      if cp "$INTEGRATIONS/cursor/rules/sightloom.mdc" "$pdir/rules/sightloom.mdc"; then
-        say cursor "installed project rule -> $pdir/rules/sightloom.mdc"
-      else
-        say cursor "FAILED project rule copy"
-        record cursor failed "project rule"
-        return 0
-      fi
-    fi
-  else
-    say cursor "note: Cursor rules are project-scoped — re-run with --project DIR to add .cursor/rules/sightloom.mdc, or copy integrations/cursor/rules/sightloom.mdc manually"
-  fi
-  record cursor installed "MCP config (+ project files if --project)"
-}
-
 # ---- per-harness uninstall ---------------------------------------------------
 
 h_devin_uninstall() {
@@ -912,9 +905,26 @@ h_claude_uninstall() {
 }
 
 h_codex_uninstall() {
+  # Plugin/marketplace cleanup — best-effort and independent of the config
+  # cleanup below; both are idempotent so whichever path was used gets covered.
+  if command -v codex >/dev/null 2>&1; then
+    if [ "$DRY_RUN" = "1" ]; then
+      act "[dry-run] codex plugin marketplace remove sightloom"
+      say codex "manual plugin removal if installed: /plugins in Codex CLI or the Plugins Directory (CLI: codex plugin remove sightloom --marketplace sightloom)"
+    elif codex plugin marketplace remove sightloom >/dev/null 2>&1; then
+      say codex "removed marketplace 'sightloom'"
+      say codex "note: if the Sightloom plugin itself is installed, remove it via /plugins or: codex plugin remove sightloom --marketplace sightloom"
+    else
+      say codex "note: 'codex plugin marketplace remove sightloom' found nothing to remove (marketplace may not be added)"
+      say codex "note: if the Sightloom plugin is installed, remove it via /plugins or: codex plugin remove sightloom --marketplace sightloom"
+    fi
+  fi
   if [ "$DRY_RUN" = "1" ]; then
     act "[dry-run] toml-remove sightloom from $HOME/.codex/config.toml"
     act "[dry-run] md-remove sightloom block from $HOME/.codex/AGENTS.md"
+    if [ -n "$PROJECT_DIR" ]; then
+      act "[dry-run] md-remove sightloom block from $PROJECT_DIR/AGENTS.md"
+    fi
     say codex "manual MCP removal if registered via CLI: codex mcp remove sightloom"
   else
     if [ -f "$HOME/.codex/config.toml" ]; then
@@ -931,9 +941,16 @@ h_codex_uninstall() {
         say codex "FAILED AGENTS.md cleanup"
       fi
     fi
+    if [ -n "$PROJECT_DIR" ] && [ -f "$PROJECT_DIR/AGENTS.md" ]; then
+      if out=$(md_remove "$PROJECT_DIR/AGENTS.md"); then
+        say codex "project AGENTS.md: $out"
+      else
+        say codex "FAILED project AGENTS.md cleanup"
+      fi
+    fi
     say codex "manual MCP removal if registered via CLI: codex mcp remove sightloom"
   fi
-  record codex removed "config + instructions cleaned"
+  record codex removed "marketplace/config + instructions cleaned"
 }
 
 h_antigravity_uninstall() {
@@ -984,34 +1001,6 @@ h_antigravity_uninstall() {
     fi
   fi
   record antigravity removed "plugin/config cleaned"
-}
-
-h_cursor_uninstall() {
-  if [ "$DRY_RUN" = "1" ]; then
-    act "[dry-run] json-remove sightloom from $HOME/.cursor/mcp.json"
-  else
-    if [ -f "$HOME/.cursor/mcp.json" ]; then
-      if out=$(json_remove "$HOME/.cursor/mcp.json"); then
-        say cursor "mcp.json: $out"
-      else
-        say cursor "FAILED mcp.json cleanup"
-      fi
-    fi
-  fi
-  if [ -n "$PROJECT_DIR" ]; then
-    if [ "$DRY_RUN" = "1" ]; then
-      act "[dry-run] json-remove sightloom from $PROJECT_DIR/.cursor/mcp.json"
-      act "[dry-run] rm -f $PROJECT_DIR/.cursor/rules/sightloom.mdc"
-    else
-      if [ -f "$PROJECT_DIR/.cursor/mcp.json" ]; then
-        if out=$(json_remove "$PROJECT_DIR/.cursor/mcp.json"); then
-          say cursor "project mcp.json: $out"
-        fi
-      fi
-      rm_f "$PROJECT_DIR/.cursor/rules/sightloom.mdc"
-    fi
-  fi
-  record cursor removed "config cleaned"
 }
 
 # ---- dispatch ----------------------------------------------------------------

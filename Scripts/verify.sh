@@ -77,7 +77,7 @@ expect '"isError":false' "extract_text succeeded"
 rm -rf "$workdir"
 
 echo "==> plugin manifest JSON lint"
-for f in .mcp.json mcp.json mcp_config.json plugin.json .antigravity-plugin/plugin.json .claude-plugin/plugin.json integrations/cursor/mcp.json integrations/antigravity/mcp_config.snippet.json; do
+for f in .mcp.json mcp.json mcp_config.json plugin.json .antigravity-plugin/plugin.json .claude-plugin/plugin.json .devin-plugin/plugin.json .codex-plugin/plugin.json .agents/plugins/marketplace.json integrations/antigravity/mcp_config.snippet.json; do
   python3 -m json.tool "$f" >/dev/null
   echo "ok: $f"
 done
