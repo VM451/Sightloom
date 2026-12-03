@@ -75,4 +75,25 @@ expect 'Allow Notifications' "extract_text returned OCR text"
 expect '"isError":false' "extract_text succeeded"
 
 rm -rf "$workdir"
+
+echo "==> plugin manifest JSON lint"
+for f in .mcp.json mcp.json plugin.json .claude-plugin/plugin.json integrations/cursor/mcp.json integrations/gemini/settings.snippet.json; do
+  python3 -m json.tool "$f" >/dev/null
+  echo "ok: $f"
+done
+
+echo "==> install.sh syntax"
+sh -n Scripts/install.sh
+bash -n Scripts/install.sh
+
+echo "==> install.sh dry-run (all harnesses)"
+Scripts/install.sh --dry-run --all
+
+if command -v claude >/dev/null 2>&1; then
+  echo "==> claude plugin validate"
+  claude plugin validate .
+else
+  echo "==> claude CLI not found — skipping plugin validate"
+fi
+
 echo "All verification checks passed."

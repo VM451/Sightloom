@@ -8,7 +8,11 @@
 
 <p align="center"><sub>Static fallback: <a href="./assets/readme/hero.svg">assets/readme/hero.svg</a></sub></p>
 
-Sightloom is a local Devin plugin and stdio MCP server for macOS Apple Silicon. It gives text-only coding models structured visual evidence from screenshots, UI mockups, diagrams, and documents, using Apple Foundation Models and Apple Vision entirely on-device. Coding agents that cannot see pixels get grounded facts instead of guesses, and no image, extracted text, or description ever leaves the machine.
+Sightloom is a local plugin and stdio MCP server for macOS Apple Silicon coding agents — Devin, Claude Code, Codex, Gemini CLI, and Cursor. It gives text-only coding models structured visual evidence from screenshots, UI mockups, diagrams, and documents, using Apple Foundation Models and Apple Vision entirely on-device. Coding agents that cannot see pixels get grounded facts instead of guesses, and no image, extracted text, or description ever leaves the machine.
+
+<p align="center">
+  <img src="./assets/readme/harnesses.svg" width="100%" alt="Supported coding-agent platforms: Devin, Claude Code, Codex, Gemini CLI, and Cursor">
+</p>
 
 ## See It Work (Real Output)
 
@@ -58,7 +62,29 @@ The Save Changes button is blue.
 
 ## Quick Start
 
-Requirements: macOS 27 or newer on Apple Silicon, Apple Intelligence enabled with the system model downloaded, and a Devin CLI or Desktop build with local plugin support.
+Requirements: macOS 27 or newer on Apple Silicon, Apple Intelligence enabled with the system model downloaded, and a supported coding agent.
+
+The universal installer detects which harnesses are present and registers Sightloom with each — MCP server config plus skill/rule instructions. It is idempotent, merges into existing configs without overwriting them, and supports `--dry-run` and `--uninstall`:
+
+```sh
+./Scripts/install.sh                          # auto-detect and install into each detected harness
+./Scripts/install.sh --all                    # attempt every harness, printing skip reasons
+./Scripts/install.sh --dry-run                # preview every action without writing
+./Scripts/install.sh --uninstall              # remove everything the installer added
+./Scripts/install.sh --harness cursor --project /path/to/project   # also write project rules
+```
+
+| Harness | Install |
+| --- | --- |
+| Devin | `./Scripts/install.sh --harness devin` or `devin plugins install VM451/Sightloom` |
+| Claude Code | `./Scripts/install.sh --harness claude` (also ships `.claude-plugin/plugin.json` for plugin mode) |
+| Codex | `./Scripts/install.sh --harness codex` |
+| Gemini CLI | `./Scripts/install.sh --harness gemini` |
+| Cursor | `./Scripts/install.sh --harness cursor` (`--project DIR` adds `.cursor/rules`) |
+
+The installer copies the release binary to `~/.local/bin/sightloom` (building it first if `bin/sightloom` is missing) and points each harness's MCP config at it. For Devin and Claude Code plugin mode it uses the repo-relative `./bin/sightloom` instead.
+
+Or install just the Devin plugin directly:
 
 ```sh
 ./Scripts/build-plugin-binary.sh release
