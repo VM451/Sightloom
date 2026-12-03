@@ -13,13 +13,15 @@ Date: 2026-12-03 development-machine verification (host clock output may render 
 ## Passed checks
 
 - `swift build`: green.
-- `swift test`: 13 tests passed.
+- `swift test`: 13 tests passed initially; benchmark scoring adds 5 targeted tests (18 total expected).
   - Core: input validation, partial config decoding, detail budgets, PNG loading/hash stability, dominant-color conversion, fixture OCR, compact summaries, cache key behavior, cache round trip/clear.
   - MCP: all seven tools listed, availability round trip, invalid path returns a tool error instead of crashing, OCR through `InMemoryTransport`.
 - Release binary: `bin/sightloom`, arm64, approximately 7.4 MB (under the 20 MB PRD footprint target).
 - `./bin/sightloom check-availability`: available; runtime approximately 0.55 s.
 - Automatic OCR on the UI fixture extracted all six expected strings with confidence 1.00.
 - Raw stdio MCP initialize/tools/call flow succeeded for all advertised tools.
+- A generated 100-case deterministic benchmark corpus now exists under `Benchmarks/Corpus` with ground-truth text, facts, questions, and forbidden claims.
+- Full OCR-only benchmark: 100/100 cases completed, mean character accuracy **99.3%**, median OCR latency **116 ms**, 0 errors. Result: `Benchmarks/Results/ocr-only.json`.
 - Real Devin plugin installation succeeded:
   - `devin plugins install --local --yes .`
   - `devin plugins list` shows `sightloom v0.1.0`
@@ -51,7 +53,7 @@ Conclusion: warm OCR meets the intended fast-path budget, but multimodal generat
 
 1. Pasted-image handoff: Devin CLI print mode has no image-attachment flag, so the exact representation of a user-pasted `[Image #1]` (path vs bytes vs neither) still needs an interactive Desktop/CLI session test.
 2. Auto-invocation rate: one successful explicit-image-path invocation is evidence, not the 90% metric. A repeated benchmark is needed.
-3. Benchmark corpus: the 100-image benchmark and downstream task comparison from the PRD are not yet implemented.
+3. Generation/question benchmark: the harness and 100-case corpus are implemented; a full multimodal run still needs sufficient uninterrupted time and OS/model comparisons.
 4. Cold-start model compilation remains the largest latency risk.
 5. Release packaging is ad-hoc signed locally. Developer ID signing and notarization are required for broad distribution.
 6. PDF, large-image tiling, and batch comparison need broader fixture coverage.

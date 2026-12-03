@@ -5,3 +5,4 @@ DerivedData/
 *.log
 coverage/
 Benchmarks/Results/
+graphify-out/

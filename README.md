@@ -42,6 +42,7 @@ sightloom describe-images <image...> [--comparison] [--json]
 sightloom check-availability [--json]
 sightloom prewarm
 sightloom clear-cache
+sightloom benchmark [--ocr-only] [--skip-questions] [--limit N] [--category NAME]
 sightloom serve
 ```
 
@@ -91,7 +92,24 @@ The package has three products/target layers:
 - `SightloomMCP`: MCP tool catalog and stdio server
 - `sightloom`: executable CLI
 
-Tests cover input validation, configuration defaults, image loading, OCR fixtures, colors, cache behavior, MCP tool listing, availability, error handling, and an in-memory MCP OCR round trip.
+Tests cover input validation, configuration defaults, image loading, OCR fixtures, colors, cache behavior, MCP tool listing, availability, error handling, benchmark scoring, and an in-memory MCP OCR round trip.
+
+### Benchmark corpus
+
+`Benchmarks/Corpus/benchmark.json` contains 100 deterministic synthetic cases across UI screenshots, mockups, error dialogs, charts, diagrams, handwriting, and photo-like scenes, each with ground-truth text, facts, questions, acceptable answers, and forbidden claims. Regenerate it with `python3 Benchmarks/generate_corpus.py` (a development asset-generation step; the plugin runtime remains pure Swift).
+
+```sh
+# Fast corpus/OCR validation
+sightloom benchmark --ocr-only
+
+# Representative smoke run
+sightloom benchmark --limit 10 --skip-questions
+
+# Full generation + question benchmark
+sightloom benchmark --output Benchmarks/Results/full.json
+```
+
+The current full OCR-only run completed all 100 cases with 0 errors, mean character accuracy 99.3%, and median OCR latency 116 ms. One small bar-chart case was the main outlier at 64.1%; all other categories were at or near 100%.
 
 ## Privacy and security properties
 

@@ -1,0 +1,4511 @@
+{
+  "version": 1,
+  "description": "Deterministic synthetic Sightloom benchmark corpus. Reference facts are exact ground truth from generation.",
+  "categories": [
+    "charts",
+    "diagrams",
+    "error-dialogs",
+    "handwriting",
+    "mockups",
+    "photos",
+    "ui-screenshots"
+  ],
+  "cases": [
+    {
+      "id": "ui-settings-00",
+      "category": "ui-screenshots",
+      "path": "ui-screenshots/ui-settings-00.png",
+      "referenceText": [
+        "Settings",
+        "Notifications",
+        "Allow Notifications",
+        "Show Previews",
+        "Sounds",
+        "When Unlocked",
+        "Error: Header spacing is inconsistent",
+        "Save Changes"
+      ],
+      "referenceFacts": [
+        "The window title is Notifications.",
+        "The selected sidebar item is General.",
+        "The Save Changes button is blue.",
+        "The first toggle label is Allow Notifications.",
+        "The preview dropdown is set to When Unlocked.",
+        "A red error banner says header spacing is inconsistent."
+      ],
+      "questions": [
+        {
+          "question": "What color is the Save Changes button?",
+          "expectedKeywords": [
+            "blue"
+          ]
+        },
+        {
+          "question": "What is the window or panel title?",
+          "expectedKeywords": [
+            "Notifications"
+          ]
+        },
+        {
+          "question": "Which sidebar item is selected?",
+          "expectedKeywords": [
+            "General"
+          ]
+        }
+      ],
+      "forbiddenClaims": [
+        "red",
+        "Cancel Changes",
+        "Wi-Fi"
+      ]
+    },
+    {
+      "id": "ui-settings-01",
+      "category": "ui-screenshots",
+      "path": "ui-screenshots/ui-settings-01.png",
+      "referenceText": [
+        "Settings",
+        "Privacy & Security",
+        "Location Services",
+        "Analytics",
+        "Sounds",
+        "While Using the App",
+        "Save Changes"
+      ],
+      "referenceFacts": [
+        "The window title is Privacy & Security.",
+        "The selected sidebar item is Privacy & Security.",
+        "The Save Changes button is green.",
+        "The first toggle label is Location Services.",
+        "The preview dropdown is set to While Using the App."
+      ],
+      "questions": [
+        {
+          "question": "What color is the Save Changes button?",
+          "expectedKeywords": [
+            "green"
+          ]
+        },
+        {
+          "question": "What is the window or panel title?",
+          "expectedKeywords": [
+            "Privacy & Security"
+          ]
+        },
+        {
+          "question": "Which sidebar item is selected?",
+          "expectedKeywords": [
+            "Privacy & Security"
+          ]
+        }
+      ],
+      "forbiddenClaims": [
+        "red",
+        "Cancel Changes",
+        "Wi-Fi"
+      ]
+    },
+    {
+      "id": "ui-settings-02",
+      "category": "ui-screenshots",
+      "path": "ui-screenshots/ui-settings-02.png",
+      "referenceText": [
+        "Settings",
+        "Wi-Fi",
+        "Wi-Fi",
+        "Ask to Join Networks",
+        "Sounds",
+        "Known Networks",
+        "Save Changes"
+      ],
+      "referenceFacts": [
+        "The window title is Wi-Fi.",
+        "The selected sidebar item is Advanced.",
+        "The Save Changes button is blue.",
+        "The first toggle label is Wi-Fi.",
+        "The preview dropdown is set to Known Networks."
+      ],
+      "questions": [
+        {
+          "question": "What color is the Save Changes button?",
+          "expectedKeywords": [
+            "blue"
+          ]
+        },
+        {
+          "question": "What is the window or panel title?",
+          "expectedKeywords": [
+            "Wi-Fi"
+          ]
+        },
+        {
+          "question": "Which sidebar item is selected?",
+          "expectedKeywords": [
+            "Advanced"
+          ]
+        }
+      ],
+      "forbiddenClaims": [
+        "red",
+        "Cancel Changes",
+        "Notifications"
+      ]
+    },
+    {
+      "id": "ui-settings-03",
+      "category": "ui-screenshots",
+      "path": "ui-screenshots/ui-settings-03.png",
+      "referenceText": [
+        "Settings",
+        "Display",
+        "True Tone",
+        "Night Shift",
+        "Sounds",
+        "Automatic",
+        "Error: Header spacing is inconsistent",
+        "Save Changes"
+      ],
+      "referenceFacts": [
+        "The window title is Display.",
+        "The selected sidebar item is Updates.",
+        "The Save Changes button is purple.",
+        "The first toggle label is True Tone.",
+        "The preview dropdown is set to Automatic.",
+        "A red error banner says header spacing is inconsistent."
+      ],
+      "questions": [
+        {
+          "question": "What color is the Save Changes button?",
+          "expectedKeywords": [
+            "purple"
+          ]
+        },
+        {
+          "question": "What is the window or panel title?",
+          "expectedKeywords": [
+            "Display"
+          ]
+        },
+        {
+          "question": "Which sidebar item is selected?",
+          "expectedKeywords": [
+            "Updates"
+          ]
+        }
+      ],
+      "forbiddenClaims": [
+        "red",
+        "Cancel Changes",
+        "Wi-Fi"
+      ]
+    },
+    {
+      "id": "ui-settings-04",
+      "category": "ui-screenshots",
+      "path": "ui-screenshots/ui-settings-04.png",
+      "referenceText": [
+        "Settings",
+        "Notifications",
+        "Allow Notifications",
+        "Show Previews",
+        "Sounds",
+        "When Unlocked",
+        "Save Changes"
+      ],
+      "referenceFacts": [
+        "The window title is Notifications.",
+        "The selected sidebar item is General.",
+        "The Save Changes button is blue.",
+        "The first toggle label is Allow Notifications.",
+        "The preview dropdown is set to When Unlocked."
+      ],
+      "questions": [
+        {
+          "question": "What color is the Save Changes button?",
+          "expectedKeywords": [
+            "blue"
+          ]
+        },
+        {
+          "question": "What is the window or panel title?",
+          "expectedKeywords": [
+            "Notifications"
+          ]
+        },
+        {
+          "question": "Which sidebar item is selected?",
+          "expectedKeywords": [
+            "General"
+          ]
+        }
+      ],
+      "forbiddenClaims": [
+        "red",
+        "Cancel Changes",
+        "Wi-Fi"
+      ]
+    },
+    {
+      "id": "ui-settings-05",
+      "category": "ui-screenshots",
+      "path": "ui-screenshots/ui-settings-05.png",
+      "referenceText": [
+        "Settings",
+        "Privacy & Security",
+        "Location Services",
+        "Analytics",
+        "Sounds",
+        "While Using the App",
+        "Save Changes"
+      ],
+      "referenceFacts": [
+        "The window title is Privacy & Security.",
+        "The selected sidebar item is Privacy & Security.",
+        "The Save Changes button is green.",
+        "The first toggle label is Location Services.",
+        "The preview dropdown is set to While Using the App."
+      ],
+      "questions": [
+        {
+          "question": "What color is the Save Changes button?",
+          "expectedKeywords": [
+            "green"
+          ]
+        },
+        {
+          "question": "What is the window or panel title?",
+          "expectedKeywords": [
+            "Privacy & Security"
+          ]
+        },
+        {
+          "question": "Which sidebar item is selected?",
+          "expectedKeywords": [
+            "Privacy & Security"
+          ]
+        }
+      ],
+      "forbiddenClaims": [
+        "red",
+        "Cancel Changes",
+        "Wi-Fi"
+      ]
+    },
+    {
+      "id": "ui-settings-06",
+      "category": "ui-screenshots",
+      "path": "ui-screenshots/ui-settings-06.png",
+      "referenceText": [
+        "Settings",
+        "Wi-Fi",
+        "Wi-Fi",
+        "Ask to Join Networks",
+        "Sounds",
+        "Known Networks",
+        "Error: Header spacing is inconsistent",
+        "Save Changes"
+      ],
+      "referenceFacts": [
+        "The window title is Wi-Fi.",
+        "The selected sidebar item is Advanced.",
+        "The Save Changes button is blue.",
+        "The first toggle label is Wi-Fi.",
+        "The preview dropdown is set to Known Networks.",
+        "A red error banner says header spacing is inconsistent."
+      ],
+      "questions": [
+        {
+          "question": "What color is the Save Changes button?",
+          "expectedKeywords": [
+            "blue"
+          ]
+        },
+        {
+          "question": "What is the window or panel title?",
+          "expectedKeywords": [
+            "Wi-Fi"
+          ]
+        },
+        {
+          "question": "Which sidebar item is selected?",
+          "expectedKeywords": [
+            "Advanced"
+          ]
+        }
+      ],
+      "forbiddenClaims": [
+        "red",
+        "Cancel Changes",
+        "Notifications"
+      ]
+    },
+    {
+      "id": "ui-settings-07",
+      "category": "ui-screenshots",
+      "path": "ui-screenshots/ui-settings-07.png",
+      "referenceText": [
+        "Settings",
+        "Display",
+        "True Tone",
+        "Night Shift",
+        "Sounds",
+        "Automatic",
+        "Save Changes"
+      ],
+      "referenceFacts": [
+        "The window title is Display.",
+        "The selected sidebar item is Updates.",
+        "The Save Changes button is purple.",
+        "The first toggle label is True Tone.",
+        "The preview dropdown is set to Automatic."
+      ],
+      "questions": [
+        {
+          "question": "What color is the Save Changes button?",
+          "expectedKeywords": [
+            "purple"
+          ]
+        },
+        {
+          "question": "What is the window or panel title?",
+          "expectedKeywords": [
+            "Display"
+          ]
+        },
+        {
+          "question": "Which sidebar item is selected?",
+          "expectedKeywords": [
+            "Updates"
+          ]
+        }
+      ],
+      "forbiddenClaims": [
+        "red",
+        "Cancel Changes",
+        "Wi-Fi"
+      ]
+    },
+    {
+      "id": "ui-settings-08",
+      "category": "ui-screenshots",
+      "path": "ui-screenshots/ui-settings-08.png",
+      "referenceText": [
+        "Settings",
+        "Notifications",
+        "Allow Notifications",
+        "Show Previews",
+        "Sounds",
+        "When Unlocked",
+        "Save Changes"
+      ],
+      "referenceFacts": [
+        "The window title is Notifications.",
+        "The selected sidebar item is General.",
+        "The Save Changes button is blue.",
+        "The first toggle label is Allow Notifications.",
+        "The preview dropdown is set to When Unlocked."
+      ],
+      "questions": [
+        {
+          "question": "What color is the Save Changes button?",
+          "expectedKeywords": [
+            "blue"
+          ]
+        },
+        {
+          "question": "What is the window or panel title?",
+          "expectedKeywords": [
+            "Notifications"
+          ]
+        },
+        {
+          "question": "Which sidebar item is selected?",
+          "expectedKeywords": [
+            "General"
+          ]
+        }
+      ],
+      "forbiddenClaims": [
+        "red",
+        "Cancel Changes",
+        "Wi-Fi"
+      ]
+    },
+    {
+      "id": "ui-settings-09",
+      "category": "ui-screenshots",
+      "path": "ui-screenshots/ui-settings-09.png",
+      "referenceText": [
+        "Settings",
+        "Privacy & Security",
+        "Location Services",
+        "Analytics",
+        "Sounds",
+        "While Using the App",
+        "Error: Header spacing is inconsistent",
+        "Save Changes"
+      ],
+      "referenceFacts": [
+        "The window title is Privacy & Security.",
+        "The selected sidebar item is Privacy & Security.",
+        "The Save Changes button is green.",
+        "The first toggle label is Location Services.",
+        "The preview dropdown is set to While Using the App.",
+        "A red error banner says header spacing is inconsistent."
+      ],
+      "questions": [
+        {
+          "question": "What color is the Save Changes button?",
+          "expectedKeywords": [
+            "green"
+          ]
+        },
+        {
+          "question": "What is the window or panel title?",
+          "expectedKeywords": [
+            "Privacy & Security"
+          ]
+        },
+        {
+          "question": "Which sidebar item is selected?",
+          "expectedKeywords": [
+            "Privacy & Security"
+          ]
+        }
+      ],
+      "forbiddenClaims": [
+        "red",
+        "Cancel Changes",
+        "Wi-Fi"
+      ]
+    },
+    {
+      "id": "ui-settings-10",
+      "category": "ui-screenshots",
+      "path": "ui-screenshots/ui-settings-10.png",
+      "referenceText": [
+        "Settings",
+        "Wi-Fi",
+        "Wi-Fi",
+        "Ask to Join Networks",
+        "Sounds",
+        "Known Networks",
+        "Save Changes"
+      ],
+      "referenceFacts": [
+        "The window title is Wi-Fi.",
+        "The selected sidebar item is Advanced.",
+        "The Save Changes button is blue.",
+        "The first toggle label is Wi-Fi.",
+        "The preview dropdown is set to Known Networks."
+      ],
+      "questions": [
+        {
+          "question": "What color is the Save Changes button?",
+          "expectedKeywords": [
+            "blue"
+          ]
+        },
+        {
+          "question": "What is the window or panel title?",
+          "expectedKeywords": [
+            "Wi-Fi"
+          ]
+        },
+        {
+          "question": "Which sidebar item is selected?",
+          "expectedKeywords": [
+            "Advanced"
+          ]
+        }
+      ],
+      "forbiddenClaims": [
+        "red",
+        "Cancel Changes",
+        "Notifications"
+      ]
+    },
+    {
+      "id": "ui-settings-11",
+      "category": "ui-screenshots",
+      "path": "ui-screenshots/ui-settings-11.png",
+      "referenceText": [
+        "Settings",
+        "Display",
+        "True Tone",
+        "Night Shift",
+        "Sounds",
+        "Automatic",
+        "Save Changes"
+      ],
+      "referenceFacts": [
+        "The window title is Display.",
+        "The selected sidebar item is Updates.",
+        "The Save Changes button is purple.",
+        "The first toggle label is True Tone.",
+        "The preview dropdown is set to Automatic."
+      ],
+      "questions": [
+        {
+          "question": "What color is the Save Changes button?",
+          "expectedKeywords": [
+            "purple"
+          ]
+        },
+        {
+          "question": "What is the window or panel title?",
+          "expectedKeywords": [
+            "Display"
+          ]
+        },
+        {
+          "question": "Which sidebar item is selected?",
+          "expectedKeywords": [
+            "Updates"
+          ]
+        }
+      ],
+      "forbiddenClaims": [
+        "red",
+        "Cancel Changes",
+        "Wi-Fi"
+      ]
+    },
+    {
+      "id": "ui-settings-12",
+      "category": "ui-screenshots",
+      "path": "ui-screenshots/ui-settings-12.png",
+      "referenceText": [
+        "Settings",
+        "Notifications",
+        "Allow Notifications",
+        "Show Previews",
+        "Sounds",
+        "When Unlocked",
+        "Error: Header spacing is inconsistent",
+        "Save Changes"
+      ],
+      "referenceFacts": [
+        "The window title is Notifications.",
+        "The selected sidebar item is General.",
+        "The Save Changes button is blue.",
+        "The first toggle label is Allow Notifications.",
+        "The preview dropdown is set to When Unlocked.",
+        "A red error banner says header spacing is inconsistent."
+      ],
+      "questions": [
+        {
+          "question": "What color is the Save Changes button?",
+          "expectedKeywords": [
+            "blue"
+          ]
+        },
+        {
+          "question": "What is the window or panel title?",
+          "expectedKeywords": [
+            "Notifications"
+          ]
+        },
+        {
+          "question": "Which sidebar item is selected?",
+          "expectedKeywords": [
+            "General"
+          ]
+        }
+      ],
+      "forbiddenClaims": [
+        "red",
+        "Cancel Changes",
+        "Wi-Fi"
+      ]
+    },
+    {
+      "id": "ui-settings-13",
+      "category": "ui-screenshots",
+      "path": "ui-screenshots/ui-settings-13.png",
+      "referenceText": [
+        "Settings",
+        "Privacy & Security",
+        "Location Services",
+        "Analytics",
+        "Sounds",
+        "While Using the App",
+        "Save Changes"
+      ],
+      "referenceFacts": [
+        "The window title is Privacy & Security.",
+        "The selected sidebar item is Privacy & Security.",
+        "The Save Changes button is green.",
+        "The first toggle label is Location Services.",
+        "The preview dropdown is set to While Using the App."
+      ],
+      "questions": [
+        {
+          "question": "What color is the Save Changes button?",
+          "expectedKeywords": [
+            "green"
+          ]
+        },
+        {
+          "question": "What is the window or panel title?",
+          "expectedKeywords": [
+            "Privacy & Security"
+          ]
+        },
+        {
+          "question": "Which sidebar item is selected?",
+          "expectedKeywords": [
+            "Privacy & Security"
+          ]
+        }
+      ],
+      "forbiddenClaims": [
+        "red",
+        "Cancel Changes",
+        "Wi-Fi"
+      ]
+    },
+    {
+      "id": "ui-settings-14",
+      "category": "ui-screenshots",
+      "path": "ui-screenshots/ui-settings-14.png",
+      "referenceText": [
+        "Settings",
+        "Wi-Fi",
+        "Wi-Fi",
+        "Ask to Join Networks",
+        "Sounds",
+        "Known Networks",
+        "Save Changes"
+      ],
+      "referenceFacts": [
+        "The window title is Wi-Fi.",
+        "The selected sidebar item is Advanced.",
+        "The Save Changes button is blue.",
+        "The first toggle label is Wi-Fi.",
+        "The preview dropdown is set to Known Networks."
+      ],
+      "questions": [
+        {
+          "question": "What color is the Save Changes button?",
+          "expectedKeywords": [
+            "blue"
+          ]
+        },
+        {
+          "question": "What is the window or panel title?",
+          "expectedKeywords": [
+            "Wi-Fi"
+          ]
+        },
+        {
+          "question": "Which sidebar item is selected?",
+          "expectedKeywords": [
+            "Advanced"
+          ]
+        }
+      ],
+      "forbiddenClaims": [
+        "red",
+        "Cancel Changes",
+        "Notifications"
+      ]
+    },
+    {
+      "id": "ui-settings-15",
+      "category": "ui-screenshots",
+      "path": "ui-screenshots/ui-settings-15.png",
+      "referenceText": [
+        "Settings",
+        "Display",
+        "True Tone",
+        "Night Shift",
+        "Sounds",
+        "Automatic",
+        "Error: Header spacing is inconsistent",
+        "Save Changes"
+      ],
+      "referenceFacts": [
+        "The window title is Display.",
+        "The selected sidebar item is Updates.",
+        "The Save Changes button is purple.",
+        "The first toggle label is True Tone.",
+        "The preview dropdown is set to Automatic.",
+        "A red error banner says header spacing is inconsistent."
+      ],
+      "questions": [
+        {
+          "question": "What color is the Save Changes button?",
+          "expectedKeywords": [
+            "purple"
+          ]
+        },
+        {
+          "question": "What is the window or panel title?",
+          "expectedKeywords": [
+            "Display"
+          ]
+        },
+        {
+          "question": "Which sidebar item is selected?",
+          "expectedKeywords": [
+            "Updates"
+          ]
+        }
+      ],
+      "forbiddenClaims": [
+        "red",
+        "Cancel Changes",
+        "Wi-Fi"
+      ]
+    },
+    {
+      "id": "ui-settings-16",
+      "category": "ui-screenshots",
+      "path": "ui-screenshots/ui-settings-16.png",
+      "referenceText": [
+        "Settings",
+        "Notifications",
+        "Allow Notifications",
+        "Show Previews",
+        "Sounds",
+        "When Unlocked",
+        "Save Changes"
+      ],
+      "referenceFacts": [
+        "The window title is Notifications.",
+        "The selected sidebar item is General.",
+        "The Save Changes button is blue.",
+        "The first toggle label is Allow Notifications.",
+        "The preview dropdown is set to When Unlocked."
+      ],
+      "questions": [
+        {
+          "question": "What color is the Save Changes button?",
+          "expectedKeywords": [
+            "blue"
+          ]
+        },
+        {
+          "question": "What is the window or panel title?",
+          "expectedKeywords": [
+            "Notifications"
+          ]
+        },
+        {
+          "question": "Which sidebar item is selected?",
+          "expectedKeywords": [
+            "General"
+          ]
+        }
+      ],
+      "forbiddenClaims": [
+        "red",
+        "Cancel Changes",
+        "Wi-Fi"
+      ]
+    },
+    {
+      "id": "ui-settings-17",
+      "category": "ui-screenshots",
+      "path": "ui-screenshots/ui-settings-17.png",
+      "referenceText": [
+        "Settings",
+        "Privacy & Security",
+        "Location Services",
+        "Analytics",
+        "Sounds",
+        "While Using the App",
+        "Save Changes"
+      ],
+      "referenceFacts": [
+        "The window title is Privacy & Security.",
+        "The selected sidebar item is Privacy & Security.",
+        "The Save Changes button is green.",
+        "The first toggle label is Location Services.",
+        "The preview dropdown is set to While Using the App."
+      ],
+      "questions": [
+        {
+          "question": "What color is the Save Changes button?",
+          "expectedKeywords": [
+            "green"
+          ]
+        },
+        {
+          "question": "What is the window or panel title?",
+          "expectedKeywords": [
+            "Privacy & Security"
+          ]
+        },
+        {
+          "question": "Which sidebar item is selected?",
+          "expectedKeywords": [
+            "Privacy & Security"
+          ]
+        }
+      ],
+      "forbiddenClaims": [
+        "red",
+        "Cancel Changes",
+        "Wi-Fi"
+      ]
+    },
+    {
+      "id": "ui-settings-18",
+      "category": "ui-screenshots",
+      "path": "ui-screenshots/ui-settings-18.png",
+      "referenceText": [
+        "Settings",
+        "Wi-Fi",
+        "Wi-Fi",
+        "Ask to Join Networks",
+        "Sounds",
+        "Known Networks",
+        "Error: Header spacing is inconsistent",
+        "Save Changes"
+      ],
+      "referenceFacts": [
+        "The window title is Wi-Fi.",
+        "The selected sidebar item is Advanced.",
+        "The Save Changes button is blue.",
+        "The first toggle label is Wi-Fi.",
+        "The preview dropdown is set to Known Networks.",
+        "A red error banner says header spacing is inconsistent."
+      ],
+      "questions": [
+        {
+          "question": "What color is the Save Changes button?",
+          "expectedKeywords": [
+            "blue"
+          ]
+        },
+        {
+          "question": "What is the window or panel title?",
+          "expectedKeywords": [
+            "Wi-Fi"
+          ]
+        },
+        {
+          "question": "Which sidebar item is selected?",
+          "expectedKeywords": [
+            "Advanced"
+          ]
+        }
+      ],
+      "forbiddenClaims": [
+        "red",
+        "Cancel Changes",
+        "Notifications"
+      ]
+    },
+    {
+      "id": "ui-settings-19",
+      "category": "ui-screenshots",
+      "path": "ui-screenshots/ui-settings-19.png",
+      "referenceText": [
+        "Settings",
+        "Display",
+        "True Tone",
+        "Night Shift",
+        "Sounds",
+        "Automatic",
+        "Save Changes"
+      ],
+      "referenceFacts": [
+        "The window title is Display.",
+        "The selected sidebar item is Updates.",
+        "The Save Changes button is purple.",
+        "The first toggle label is True Tone.",
+        "The preview dropdown is set to Automatic."
+      ],
+      "questions": [
+        {
+          "question": "What color is the Save Changes button?",
+          "expectedKeywords": [
+            "purple"
+          ]
+        },
+        {
+          "question": "What is the window or panel title?",
+          "expectedKeywords": [
+            "Display"
+          ]
+        },
+        {
+          "question": "Which sidebar item is selected?",
+          "expectedKeywords": [
+            "Updates"
+          ]
+        }
+      ],
+      "forbiddenClaims": [
+        "red",
+        "Cancel Changes",
+        "Wi-Fi"
+      ]
+    },
+    {
+      "id": "ui-settings-20",
+      "category": "ui-screenshots",
+      "path": "ui-screenshots/ui-settings-20.png",
+      "referenceText": [
+        "Settings",
+        "Notifications",
+        "Allow Notifications",
+        "Show Previews",
+        "Sounds",
+        "When Unlocked",
+        "Save Changes"
+      ],
+      "referenceFacts": [
+        "The window title is Notifications.",
+        "The selected sidebar item is General.",
+        "The Save Changes button is blue.",
+        "The first toggle label is Allow Notifications.",
+        "The preview dropdown is set to When Unlocked."
+      ],
+      "questions": [
+        {
+          "question": "What color is the Save Changes button?",
+          "expectedKeywords": [
+            "blue"
+          ]
+        },
+        {
+          "question": "What is the window or panel title?",
+          "expectedKeywords": [
+            "Notifications"
+          ]
+        },
+        {
+          "question": "Which sidebar item is selected?",
+          "expectedKeywords": [
+            "General"
+          ]
+        }
+      ],
+      "forbiddenClaims": [
+        "red",
+        "Cancel Changes",
+        "Wi-Fi"
+      ]
+    },
+    {
+      "id": "ui-settings-21",
+      "category": "ui-screenshots",
+      "path": "ui-screenshots/ui-settings-21.png",
+      "referenceText": [
+        "Settings",
+        "Privacy & Security",
+        "Location Services",
+        "Analytics",
+        "Sounds",
+        "While Using the App",
+        "Error: Header spacing is inconsistent",
+        "Save Changes"
+      ],
+      "referenceFacts": [
+        "The window title is Privacy & Security.",
+        "The selected sidebar item is Privacy & Security.",
+        "The Save Changes button is green.",
+        "The first toggle label is Location Services.",
+        "The preview dropdown is set to While Using the App.",
+        "A red error banner says header spacing is inconsistent."
+      ],
+      "questions": [
+        {
+          "question": "What color is the Save Changes button?",
+          "expectedKeywords": [
+            "green"
+          ]
+        },
+        {
+          "question": "What is the window or panel title?",
+          "expectedKeywords": [
+            "Privacy & Security"
+          ]
+        },
+        {
+          "question": "Which sidebar item is selected?",
+          "expectedKeywords": [
+            "Privacy & Security"
+          ]
+        }
+      ],
+      "forbiddenClaims": [
+        "red",
+        "Cancel Changes",
+        "Wi-Fi"
+      ]
+    },
+    {
+      "id": "ui-settings-22",
+      "category": "ui-screenshots",
+      "path": "ui-screenshots/ui-settings-22.png",
+      "referenceText": [
+        "Settings",
+        "Wi-Fi",
+        "Wi-Fi",
+        "Ask to Join Networks",
+        "Sounds",
+        "Known Networks",
+        "Save Changes"
+      ],
+      "referenceFacts": [
+        "The window title is Wi-Fi.",
+        "The selected sidebar item is Advanced.",
+        "The Save Changes button is blue.",
+        "The first toggle label is Wi-Fi.",
+        "The preview dropdown is set to Known Networks."
+      ],
+      "questions": [
+        {
+          "question": "What color is the Save Changes button?",
+          "expectedKeywords": [
+            "blue"
+          ]
+        },
+        {
+          "question": "What is the window or panel title?",
+          "expectedKeywords": [
+            "Wi-Fi"
+          ]
+        },
+        {
+          "question": "Which sidebar item is selected?",
+          "expectedKeywords": [
+            "Advanced"
+          ]
+        }
+      ],
+      "forbiddenClaims": [
+        "red",
+        "Cancel Changes",
+        "Notifications"
+      ]
+    },
+    {
+      "id": "ui-settings-23",
+      "category": "ui-screenshots",
+      "path": "ui-screenshots/ui-settings-23.png",
+      "referenceText": [
+        "Settings",
+        "Display",
+        "True Tone",
+        "Night Shift",
+        "Sounds",
+        "Automatic",
+        "Save Changes"
+      ],
+      "referenceFacts": [
+        "The window title is Display.",
+        "The selected sidebar item is Updates.",
+        "The Save Changes button is purple.",
+        "The first toggle label is True Tone.",
+        "The preview dropdown is set to Automatic."
+      ],
+      "questions": [
+        {
+          "question": "What color is the Save Changes button?",
+          "expectedKeywords": [
+            "purple"
+          ]
+        },
+        {
+          "question": "What is the window or panel title?",
+          "expectedKeywords": [
+            "Display"
+          ]
+        },
+        {
+          "question": "Which sidebar item is selected?",
+          "expectedKeywords": [
+            "Updates"
+          ]
+        }
+      ],
+      "forbiddenClaims": [
+        "red",
+        "Cancel Changes",
+        "Wi-Fi"
+      ]
+    },
+    {
+      "id": "ui-settings-24",
+      "category": "ui-screenshots",
+      "path": "ui-screenshots/ui-settings-24.png",
+      "referenceText": [
+        "Settings",
+        "Notifications",
+        "Allow Notifications",
+        "Show Previews",
+        "Sounds",
+        "When Unlocked",
+        "Error: Header spacing is inconsistent",
+        "Save Changes"
+      ],
+      "referenceFacts": [
+        "The window title is Notifications.",
+        "The selected sidebar item is General.",
+        "The Save Changes button is blue.",
+        "The first toggle label is Allow Notifications.",
+        "The preview dropdown is set to When Unlocked.",
+        "A red error banner says header spacing is inconsistent."
+      ],
+      "questions": [
+        {
+          "question": "What color is the Save Changes button?",
+          "expectedKeywords": [
+            "blue"
+          ]
+        },
+        {
+          "question": "What is the window or panel title?",
+          "expectedKeywords": [
+            "Notifications"
+          ]
+        },
+        {
+          "question": "Which sidebar item is selected?",
+          "expectedKeywords": [
+            "General"
+          ]
+        }
+      ],
+      "forbiddenClaims": [
+        "red",
+        "Cancel Changes",
+        "Wi-Fi"
+      ]
+    },
+    {
+      "id": "mobile-mockup-00",
+      "category": "mockups",
+      "path": "mockups/mobile-mockup-00.png",
+      "referenceText": [
+        "Budgetly",
+        "$1,240 left",
+        "This week",
+        "Overview",
+        "Activity",
+        "Messages",
+        "Start Trial",
+        "Cancel"
+      ],
+      "referenceFacts": [
+        "The mobile mockup is for Budgetly.",
+        "The primary button says Start Trial and is blue.",
+        "The metric card shows $1,240 left.",
+        "There are three list rows labeled Overview, Activity, and Messages."
+      ],
+      "questions": [
+        {
+          "question": "What text is on the primary button?",
+          "expectedKeywords": [
+            "Start Trial"
+          ]
+        },
+        {
+          "question": "What color is the primary button?",
+          "expectedKeywords": [
+            "blue"
+          ]
+        },
+        {
+          "question": "What metric is featured in the large card?",
+          "expectedKeywords": [
+            "$1,240 left"
+          ]
+        }
+      ],
+      "forbiddenClaims": [
+        "Delete Account",
+        "red",
+        "u"
+      ]
+    },
+    {
+      "id": "mobile-mockup-01",
+      "category": "mockups",
+      "path": "mockups/mobile-mockup-01.png",
+      "referenceText": [
+        "FitTrack",
+        "7,842 steps",
+        "This week",
+        "Overview",
+        "Activity",
+        "Messages",
+        "Add Workout",
+        "Cancel"
+      ],
+      "referenceFacts": [
+        "The mobile mockup is for FitTrack.",
+        "The primary button says Add Workout and is green.",
+        "The metric card shows 7,842 steps.",
+        "There are three list rows labeled Overview, Activity, and Messages."
+      ],
+      "questions": [
+        {
+          "question": "What text is on the primary button?",
+          "expectedKeywords": [
+            "Add Workout"
+          ]
+        },
+        {
+          "question": "What color is the primary button?",
+          "expectedKeywords": [
+            "green"
+          ]
+        },
+        {
+          "question": "What metric is featured in the large card?",
+          "expectedKeywords": [
+            "7,842 steps"
+          ]
+        }
+      ],
+      "forbiddenClaims": [
+        "Delete Account",
+        "red",
+        "t"
+      ]
+    },
+    {
+      "id": "mobile-mockup-02",
+      "category": "mockups",
+      "path": "mockups/mobile-mockup-02.png",
+      "referenceText": [
+        "MealPlan",
+        "5 meals planned",
+        "This week",
+        "Overview",
+        "Activity",
+        "Messages",
+        "Create Plan",
+        "Cancel"
+      ],
+      "referenceFacts": [
+        "The mobile mockup is for MealPlan.",
+        "The primary button says Create Plan and is orange.",
+        "The metric card shows 5 meals planned.",
+        "There are three list rows labeled Overview, Activity, and Messages."
+      ],
+      "questions": [
+        {
+          "question": "What text is on the primary button?",
+          "expectedKeywords": [
+            "Create Plan"
+          ]
+        },
+        {
+          "question": "What color is the primary button?",
+          "expectedKeywords": [
+            "orange"
+          ]
+        },
+        {
+          "question": "What metric is featured in the large card?",
+          "expectedKeywords": [
+            "5 meals planned"
+          ]
+        }
+      ],
+      "forbiddenClaims": [
+        "Delete Account",
+        "red",
+        "l"
+      ]
+    },
+    {
+      "id": "mobile-mockup-03",
+      "category": "mockups",
+      "path": "mockups/mobile-mockup-03.png",
+      "referenceText": [
+        "Readwise",
+        "72% complete",
+        "This week",
+        "Overview",
+        "Activity",
+        "Messages",
+        "Save Book",
+        "Cancel"
+      ],
+      "referenceFacts": [
+        "The mobile mockup is for Readwise.",
+        "The primary button says Save Book and is purple.",
+        "The metric card shows 72% complete.",
+        "There are three list rows labeled Overview, Activity, and Messages."
+      ],
+      "questions": [
+        {
+          "question": "What text is on the primary button?",
+          "expectedKeywords": [
+            "Save Book"
+          ]
+        },
+        {
+          "question": "What color is the primary button?",
+          "expectedKeywords": [
+            "purple"
+          ]
+        },
+        {
+          "question": "What metric is featured in the large card?",
+          "expectedKeywords": [
+            "72% complete"
+          ]
+        }
+      ],
+      "forbiddenClaims": [
+        "Delete Account",
+        "red",
+        "w"
+      ]
+    },
+    {
+      "id": "mobile-mockup-04",
+      "category": "mockups",
+      "path": "mockups/mobile-mockup-04.png",
+      "referenceText": [
+        "Traveler",
+        "3 destinations",
+        "This week",
+        "Overview",
+        "Activity",
+        "Messages",
+        "Book Trip",
+        "Cancel"
+      ],
+      "referenceFacts": [
+        "The mobile mockup is for Traveler.",
+        "The primary button says Book Trip and is blue.",
+        "The metric card shows 3 destinations.",
+        "There are three list rows labeled Overview, Activity, and Messages."
+      ],
+      "questions": [
+        {
+          "question": "What text is on the primary button?",
+          "expectedKeywords": [
+            "Book Trip"
+          ]
+        },
+        {
+          "question": "What color is the primary button?",
+          "expectedKeywords": [
+            "blue"
+          ]
+        },
+        {
+          "question": "What metric is featured in the large card?",
+          "expectedKeywords": [
+            "3 destinations"
+          ]
+        }
+      ],
+      "forbiddenClaims": [
+        "Delete Account",
+        "red",
+        "l"
+      ]
+    },
+    {
+      "id": "mobile-mockup-05",
+      "category": "mockups",
+      "path": "mockups/mobile-mockup-05.png",
+      "referenceText": [
+        "Budgetly",
+        "$1,240 left",
+        "This week",
+        "Overview",
+        "Activity",
+        "Messages",
+        "Start Trial",
+        "Cancel"
+      ],
+      "referenceFacts": [
+        "The mobile mockup is for Budgetly.",
+        "The primary button says Start Trial and is green.",
+        "The metric card shows $1,240 left.",
+        "There are three list rows labeled Overview, Activity, and Messages."
+      ],
+      "questions": [
+        {
+          "question": "What text is on the primary button?",
+          "expectedKeywords": [
+            "Start Trial"
+          ]
+        },
+        {
+          "question": "What color is the primary button?",
+          "expectedKeywords": [
+            "green"
+          ]
+        },
+        {
+          "question": "What metric is featured in the large card?",
+          "expectedKeywords": [
+            "$1,240 left"
+          ]
+        }
+      ],
+      "forbiddenClaims": [
+        "Delete Account",
+        "red",
+        "l"
+      ]
+    },
+    {
+      "id": "mobile-mockup-06",
+      "category": "mockups",
+      "path": "mockups/mobile-mockup-06.png",
+      "referenceText": [
+        "FitTrack",
+        "7,842 steps",
+        "This week",
+        "Overview",
+        "Activity",
+        "Messages",
+        "Add Workout",
+        "Cancel"
+      ],
+      "referenceFacts": [
+        "The mobile mockup is for FitTrack.",
+        "The primary button says Add Workout and is orange.",
+        "The metric card shows 7,842 steps.",
+        "There are three list rows labeled Overview, Activity, and Messages."
+      ],
+      "questions": [
+        {
+          "question": "What text is on the primary button?",
+          "expectedKeywords": [
+            "Add Workout"
+          ]
+        },
+        {
+          "question": "What color is the primary button?",
+          "expectedKeywords": [
+            "orange"
+          ]
+        },
+        {
+          "question": "What metric is featured in the large card?",
+          "expectedKeywords": [
+            "7,842 steps"
+          ]
+        }
+      ],
+      "forbiddenClaims": [
+        "Delete Account",
+        "red",
+        "k"
+      ]
+    },
+    {
+      "id": "mobile-mockup-07",
+      "category": "mockups",
+      "path": "mockups/mobile-mockup-07.png",
+      "referenceText": [
+        "MealPlan",
+        "5 meals planned",
+        "This week",
+        "Overview",
+        "Activity",
+        "Messages",
+        "Create Plan",
+        "Cancel"
+      ],
+      "referenceFacts": [
+        "The mobile mockup is for MealPlan.",
+        "The primary button says Create Plan and is purple.",
+        "The metric card shows 5 meals planned.",
+        "There are three list rows labeled Overview, Activity, and Messages."
+      ],
+      "questions": [
+        {
+          "question": "What text is on the primary button?",
+          "expectedKeywords": [
+            "Create Plan"
+          ]
+        },
+        {
+          "question": "What color is the primary button?",
+          "expectedKeywords": [
+            "purple"
+          ]
+        },
+        {
+          "question": "What metric is featured in the large card?",
+          "expectedKeywords": [
+            "5 meals planned"
+          ]
+        }
+      ],
+      "forbiddenClaims": [
+        "Delete Account",
+        "red",
+        "M"
+      ]
+    },
+    {
+      "id": "mobile-mockup-08",
+      "category": "mockups",
+      "path": "mockups/mobile-mockup-08.png",
+      "referenceText": [
+        "Readwise",
+        "72% complete",
+        "This week",
+        "Overview",
+        "Activity",
+        "Messages",
+        "Save Book",
+        "Cancel"
+      ],
+      "referenceFacts": [
+        "The mobile mockup is for Readwise.",
+        "The primary button says Save Book and is blue.",
+        "The metric card shows 72% complete.",
+        "There are three list rows labeled Overview, Activity, and Messages."
+      ],
+      "questions": [
+        {
+          "question": "What text is on the primary button?",
+          "expectedKeywords": [
+            "Save Book"
+          ]
+        },
+        {
+          "question": "What color is the primary button?",
+          "expectedKeywords": [
+            "blue"
+          ]
+        },
+        {
+          "question": "What metric is featured in the large card?",
+          "expectedKeywords": [
+            "72% complete"
+          ]
+        }
+      ],
+      "forbiddenClaims": [
+        "Delete Account",
+        "red",
+        "e"
+      ]
+    },
+    {
+      "id": "mobile-mockup-09",
+      "category": "mockups",
+      "path": "mockups/mobile-mockup-09.png",
+      "referenceText": [
+        "Traveler",
+        "3 destinations",
+        "This week",
+        "Overview",
+        "Activity",
+        "Messages",
+        "Book Trip",
+        "Cancel"
+      ],
+      "referenceFacts": [
+        "The mobile mockup is for Traveler.",
+        "The primary button says Book Trip and is green.",
+        "The metric card shows 3 destinations.",
+        "There are three list rows labeled Overview, Activity, and Messages."
+      ],
+      "questions": [
+        {
+          "question": "What text is on the primary button?",
+          "expectedKeywords": [
+            "Book Trip"
+          ]
+        },
+        {
+          "question": "What color is the primary button?",
+          "expectedKeywords": [
+            "green"
+          ]
+        },
+        {
+          "question": "What metric is featured in the large card?",
+          "expectedKeywords": [
+            "3 destinations"
+          ]
+        }
+      ],
+      "forbiddenClaims": [
+        "Delete Account",
+        "red",
+        "a"
+      ]
+    },
+    {
+      "id": "mobile-mockup-10",
+      "category": "mockups",
+      "path": "mockups/mobile-mockup-10.png",
+      "referenceText": [
+        "Budgetly",
+        "$1,240 left",
+        "This week",
+        "Overview",
+        "Activity",
+        "Messages",
+        "Start Trial",
+        "Cancel"
+      ],
+      "referenceFacts": [
+        "The mobile mockup is for Budgetly.",
+        "The primary button says Start Trial and is orange.",
+        "The metric card shows $1,240 left.",
+        "There are three list rows labeled Overview, Activity, and Messages."
+      ],
+      "questions": [
+        {
+          "question": "What text is on the primary button?",
+          "expectedKeywords": [
+            "Start Trial"
+          ]
+        },
+        {
+          "question": "What color is the primary button?",
+          "expectedKeywords": [
+            "orange"
+          ]
+        },
+        {
+          "question": "What metric is featured in the large card?",
+          "expectedKeywords": [
+            "$1,240 left"
+          ]
+        }
+      ],
+      "forbiddenClaims": [
+        "Delete Account",
+        "red",
+        "g"
+      ]
+    },
+    {
+      "id": "mobile-mockup-11",
+      "category": "mockups",
+      "path": "mockups/mobile-mockup-11.png",
+      "referenceText": [
+        "FitTrack",
+        "7,842 steps",
+        "This week",
+        "Overview",
+        "Activity",
+        "Messages",
+        "Add Workout",
+        "Cancel"
+      ],
+      "referenceFacts": [
+        "The mobile mockup is for FitTrack.",
+        "The primary button says Add Workout and is purple.",
+        "The metric card shows 7,842 steps.",
+        "There are three list rows labeled Overview, Activity, and Messages."
+      ],
+      "questions": [
+        {
+          "question": "What text is on the primary button?",
+          "expectedKeywords": [
+            "Add Workout"
+          ]
+        },
+        {
+          "question": "What color is the primary button?",
+          "expectedKeywords": [
+            "purple"
+          ]
+        },
+        {
+          "question": "What metric is featured in the large card?",
+          "expectedKeywords": [
+            "7,842 steps"
+          ]
+        }
+      ],
+      "forbiddenClaims": [
+        "Delete Account",
+        "red",
+        "r"
+      ]
+    },
+    {
+      "id": "mobile-mockup-12",
+      "category": "mockups",
+      "path": "mockups/mobile-mockup-12.png",
+      "referenceText": [
+        "MealPlan",
+        "5 meals planned",
+        "This week",
+        "Overview",
+        "Activity",
+        "Messages",
+        "Create Plan",
+        "Cancel"
+      ],
+      "referenceFacts": [
+        "The mobile mockup is for MealPlan.",
+        "The primary button says Create Plan and is blue.",
+        "The metric card shows 5 meals planned.",
+        "There are three list rows labeled Overview, Activity, and Messages."
+      ],
+      "questions": [
+        {
+          "question": "What text is on the primary button?",
+          "expectedKeywords": [
+            "Create Plan"
+          ]
+        },
+        {
+          "question": "What color is the primary button?",
+          "expectedKeywords": [
+            "blue"
+          ]
+        },
+        {
+          "question": "What metric is featured in the large card?",
+          "expectedKeywords": [
+            "5 meals planned"
+          ]
+        }
+      ],
+      "forbiddenClaims": [
+        "Delete Account",
+        "red",
+        "l"
+      ]
+    },
+    {
+      "id": "mobile-mockup-13",
+      "category": "mockups",
+      "path": "mockups/mobile-mockup-13.png",
+      "referenceText": [
+        "Readwise",
+        "72% complete",
+        "This week",
+        "Overview",
+        "Activity",
+        "Messages",
+        "Save Book",
+        "Cancel"
+      ],
+      "referenceFacts": [
+        "The mobile mockup is for Readwise.",
+        "The primary button says Save Book and is green.",
+        "The metric card shows 72% complete.",
+        "There are three list rows labeled Overview, Activity, and Messages."
+      ],
+      "questions": [
+        {
+          "question": "What text is on the primary button?",
+          "expectedKeywords": [
+            "Save Book"
+          ]
+        },
+        {
+          "question": "What color is the primary button?",
+          "expectedKeywords": [
+            "green"
+          ]
+        },
+        {
+          "question": "What metric is featured in the large card?",
+          "expectedKeywords": [
+            "72% complete"
+          ]
+        }
+      ],
+      "forbiddenClaims": [
+        "Delete Account",
+        "red",
+        "s"
+      ]
+    },
+    {
+      "id": "mobile-mockup-14",
+      "category": "mockups",
+      "path": "mockups/mobile-mockup-14.png",
+      "referenceText": [
+        "Traveler",
+        "3 destinations",
+        "This week",
+        "Overview",
+        "Activity",
+        "Messages",
+        "Book Trip",
+        "Cancel"
+      ],
+      "referenceFacts": [
+        "The mobile mockup is for Traveler.",
+        "The primary button says Book Trip and is orange.",
+        "The metric card shows 3 destinations.",
+        "There are three list rows labeled Overview, Activity, and Messages."
+      ],
+      "questions": [
+        {
+          "question": "What text is on the primary button?",
+          "expectedKeywords": [
+            "Book Trip"
+          ]
+        },
+        {
+          "question": "What color is the primary button?",
+          "expectedKeywords": [
+            "orange"
+          ]
+        },
+        {
+          "question": "What metric is featured in the large card?",
+          "expectedKeywords": [
+            "3 destinations"
+          ]
+        }
+      ],
+      "forbiddenClaims": [
+        "Delete Account",
+        "red",
+        "r"
+      ]
+    },
+    {
+      "id": "error-dialog-00",
+      "category": "error-dialogs",
+      "path": "error-dialogs/error-dialog-00.png",
+      "referenceText": [
+        "Sync Failed",
+        "The photo library could not be synchronized.",
+        "Application: PhotoSync",
+        "Cancel",
+        "Delete Files"
+      ],
+      "referenceFacts": [
+        "The dialog title is Sync Failed.",
+        "The primary action is Delete Files.",
+        "The primary button is red.",
+        "The message says The photo library could not be synchronized."
+      ],
+      "questions": [
+        {
+          "question": "What is the dialog title?",
+          "expectedKeywords": [
+            "Sync Failed"
+          ]
+        },
+        {
+          "question": "What does the primary button say?",
+          "expectedKeywords": [
+            "Delete Files"
+          ]
+        },
+        {
+          "question": "Is this a destructive dialog?",
+          "expectedKeywords": [
+            "yes"
+          ]
+        }
+      ],
+      "forbiddenClaims": [
+        "Success",
+        "Install Update",
+        "green"
+      ]
+    },
+    {
+      "id": "error-dialog-01",
+      "category": "error-dialogs",
+      "path": "error-dialogs/error-dialog-01.png",
+      "referenceText": [
+        "Build Error",
+        "Compilation stopped because a required input is missing.",
+        "Application: BuildHub",
+        "Cancel",
+        "Open Settings"
+      ],
+      "referenceFacts": [
+        "The dialog title is Build Error.",
+        "The primary action is Open Settings.",
+        "The primary button is blue.",
+        "The message says Compilation stopped because a required input is missing."
+      ],
+      "questions": [
+        {
+          "question": "What is the dialog title?",
+          "expectedKeywords": [
+            "Build Error"
+          ]
+        },
+        {
+          "question": "What does the primary button say?",
+          "expectedKeywords": [
+            "Open Settings"
+          ]
+        },
+        {
+          "question": "Is this a destructive dialog?",
+          "expectedKeywords": [
+            "no"
+          ]
+        }
+      ],
+      "forbiddenClaims": [
+        "Success",
+        "Install Update",
+        "green"
+      ]
+    },
+    {
+      "id": "error-dialog-02",
+      "category": "error-dialogs",
+      "path": "error-dialogs/error-dialog-02.png",
+      "referenceText": [
+        "Permission Required",
+        "Grant file access before importing this folder.",
+        "Application: DataKit",
+        "Cancel",
+        "Continue"
+      ],
+      "referenceFacts": [
+        "The dialog title is Permission Required.",
+        "The primary action is Continue.",
+        "The primary button is blue.",
+        "The message says Grant file access before importing this folder."
+      ],
+      "questions": [
+        {
+          "question": "What is the dialog title?",
+          "expectedKeywords": [
+            "Permission Required"
+          ]
+        },
+        {
+          "question": "What does the primary button say?",
+          "expectedKeywords": [
+            "Continue"
+          ]
+        },
+        {
+          "question": "Is this a destructive dialog?",
+          "expectedKeywords": [
+            "no"
+          ]
+        }
+      ],
+      "forbiddenClaims": [
+        "Success",
+        "Install Update",
+        "green"
+      ]
+    },
+    {
+      "id": "error-dialog-03",
+      "category": "error-dialogs",
+      "path": "error-dialogs/error-dialog-03.png",
+      "referenceText": [
+        "Network Offline",
+        "Reconnect to the internet and try again.",
+        "Application: MailMate",
+        "Cancel",
+        "Reconnect"
+      ],
+      "referenceFacts": [
+        "The dialog title is Network Offline.",
+        "The primary action is Reconnect.",
+        "The primary button is blue.",
+        "The message says Reconnect to the internet and try again."
+      ],
+      "questions": [
+        {
+          "question": "What is the dialog title?",
+          "expectedKeywords": [
+            "Network Offline"
+          ]
+        },
+        {
+          "question": "What does the primary button say?",
+          "expectedKeywords": [
+            "Reconnect"
+          ]
+        },
+        {
+          "question": "Is this a destructive dialog?",
+          "expectedKeywords": [
+            "no"
+          ]
+        }
+      ],
+      "forbiddenClaims": [
+        "Success",
+        "Install Update",
+        "green"
+      ]
+    },
+    {
+      "id": "error-dialog-04",
+      "category": "error-dialogs",
+      "path": "error-dialogs/error-dialog-04.png",
+      "referenceText": [
+        "Sync Failed",
+        "The photo library could not be synchronized.",
+        "Application: PhotoSync",
+        "Cancel",
+        "Retry"
+      ],
+      "referenceFacts": [
+        "The dialog title is Sync Failed.",
+        "The primary action is Retry.",
+        "The primary button is blue.",
+        "The message says The photo library could not be synchronized."
+      ],
+      "questions": [
+        {
+          "question": "What is the dialog title?",
+          "expectedKeywords": [
+            "Sync Failed"
+          ]
+        },
+        {
+          "question": "What does the primary button say?",
+          "expectedKeywords": [
+            "Retry"
+          ]
+        },
+        {
+          "question": "Is this a destructive dialog?",
+          "expectedKeywords": [
+            "no"
+          ]
+        }
+      ],
+      "forbiddenClaims": [
+        "Success",
+        "Install Update",
+        "green"
+      ]
+    },
+    {
+      "id": "error-dialog-05",
+      "category": "error-dialogs",
+      "path": "error-dialogs/error-dialog-05.png",
+      "referenceText": [
+        "Build Error",
+        "Compilation stopped because a required input is missing.",
+        "Application: BuildHub",
+        "Cancel",
+        "Delete Files"
+      ],
+      "referenceFacts": [
+        "The dialog title is Build Error.",
+        "The primary action is Delete Files.",
+        "The primary button is red.",
+        "The message says Compilation stopped because a required input is missing."
+      ],
+      "questions": [
+        {
+          "question": "What is the dialog title?",
+          "expectedKeywords": [
+            "Build Error"
+          ]
+        },
+        {
+          "question": "What does the primary button say?",
+          "expectedKeywords": [
+            "Delete Files"
+          ]
+        },
+        {
+          "question": "Is this a destructive dialog?",
+          "expectedKeywords": [
+            "yes"
+          ]
+        }
+      ],
+      "forbiddenClaims": [
+        "Success",
+        "Install Update",
+        "green"
+      ]
+    },
+    {
+      "id": "error-dialog-06",
+      "category": "error-dialogs",
+      "path": "error-dialogs/error-dialog-06.png",
+      "referenceText": [
+        "Permission Required",
+        "Grant file access before importing this folder.",
+        "Application: DataKit",
+        "Cancel",
+        "Continue"
+      ],
+      "referenceFacts": [
+        "The dialog title is Permission Required.",
+        "The primary action is Continue.",
+        "The primary button is blue.",
+        "The message says Grant file access before importing this folder."
+      ],
+      "questions": [
+        {
+          "question": "What is the dialog title?",
+          "expectedKeywords": [
+            "Permission Required"
+          ]
+        },
+        {
+          "question": "What does the primary button say?",
+          "expectedKeywords": [
+            "Continue"
+          ]
+        },
+        {
+          "question": "Is this a destructive dialog?",
+          "expectedKeywords": [
+            "no"
+          ]
+        }
+      ],
+      "forbiddenClaims": [
+        "Success",
+        "Install Update",
+        "green"
+      ]
+    },
+    {
+      "id": "error-dialog-07",
+      "category": "error-dialogs",
+      "path": "error-dialogs/error-dialog-07.png",
+      "referenceText": [
+        "Network Offline",
+        "Reconnect to the internet and try again.",
+        "Application: MailMate",
+        "Cancel",
+        "Reconnect"
+      ],
+      "referenceFacts": [
+        "The dialog title is Network Offline.",
+        "The primary action is Reconnect.",
+        "The primary button is blue.",
+        "The message says Reconnect to the internet and try again."
+      ],
+      "questions": [
+        {
+          "question": "What is the dialog title?",
+          "expectedKeywords": [
+            "Network Offline"
+          ]
+        },
+        {
+          "question": "What does the primary button say?",
+          "expectedKeywords": [
+            "Reconnect"
+          ]
+        },
+        {
+          "question": "Is this a destructive dialog?",
+          "expectedKeywords": [
+            "no"
+          ]
+        }
+      ],
+      "forbiddenClaims": [
+        "Success",
+        "Install Update",
+        "green"
+      ]
+    },
+    {
+      "id": "error-dialog-08",
+      "category": "error-dialogs",
+      "path": "error-dialogs/error-dialog-08.png",
+      "referenceText": [
+        "Sync Failed",
+        "The photo library could not be synchronized.",
+        "Application: PhotoSync",
+        "Cancel",
+        "Retry"
+      ],
+      "referenceFacts": [
+        "The dialog title is Sync Failed.",
+        "The primary action is Retry.",
+        "The primary button is blue.",
+        "The message says The photo library could not be synchronized."
+      ],
+      "questions": [
+        {
+          "question": "What is the dialog title?",
+          "expectedKeywords": [
+            "Sync Failed"
+          ]
+        },
+        {
+          "question": "What does the primary button say?",
+          "expectedKeywords": [
+            "Retry"
+          ]
+        },
+        {
+          "question": "Is this a destructive dialog?",
+          "expectedKeywords": [
+            "no"
+          ]
+        }
+      ],
+      "forbiddenClaims": [
+        "Success",
+        "Install Update",
+        "green"
+      ]
+    },
+    {
+      "id": "error-dialog-09",
+      "category": "error-dialogs",
+      "path": "error-dialogs/error-dialog-09.png",
+      "referenceText": [
+        "Build Error",
+        "Compilation stopped because a required input is missing.",
+        "Application: BuildHub",
+        "Cancel",
+        "Open Settings"
+      ],
+      "referenceFacts": [
+        "The dialog title is Build Error.",
+        "The primary action is Open Settings.",
+        "The primary button is blue.",
+        "The message says Compilation stopped because a required input is missing."
+      ],
+      "questions": [
+        {
+          "question": "What is the dialog title?",
+          "expectedKeywords": [
+            "Build Error"
+          ]
+        },
+        {
+          "question": "What does the primary button say?",
+          "expectedKeywords": [
+            "Open Settings"
+          ]
+        },
+        {
+          "question": "Is this a destructive dialog?",
+          "expectedKeywords": [
+            "no"
+          ]
+        }
+      ],
+      "forbiddenClaims": [
+        "Success",
+        "Install Update",
+        "green"
+      ]
+    },
+    {
+      "id": "error-dialog-10",
+      "category": "error-dialogs",
+      "path": "error-dialogs/error-dialog-10.png",
+      "referenceText": [
+        "Permission Required",
+        "Grant file access before importing this folder.",
+        "Application: DataKit",
+        "Cancel",
+        "Delete Files"
+      ],
+      "referenceFacts": [
+        "The dialog title is Permission Required.",
+        "The primary action is Delete Files.",
+        "The primary button is red.",
+        "The message says Grant file access before importing this folder."
+      ],
+      "questions": [
+        {
+          "question": "What is the dialog title?",
+          "expectedKeywords": [
+            "Permission Required"
+          ]
+        },
+        {
+          "question": "What does the primary button say?",
+          "expectedKeywords": [
+            "Delete Files"
+          ]
+        },
+        {
+          "question": "Is this a destructive dialog?",
+          "expectedKeywords": [
+            "yes"
+          ]
+        }
+      ],
+      "forbiddenClaims": [
+        "Success",
+        "Install Update",
+        "green"
+      ]
+    },
+    {
+      "id": "error-dialog-11",
+      "category": "error-dialogs",
+      "path": "error-dialogs/error-dialog-11.png",
+      "referenceText": [
+        "Network Offline",
+        "Reconnect to the internet and try again.",
+        "Application: MailMate",
+        "Cancel",
+        "Reconnect"
+      ],
+      "referenceFacts": [
+        "The dialog title is Network Offline.",
+        "The primary action is Reconnect.",
+        "The primary button is blue.",
+        "The message says Reconnect to the internet and try again."
+      ],
+      "questions": [
+        {
+          "question": "What is the dialog title?",
+          "expectedKeywords": [
+            "Network Offline"
+          ]
+        },
+        {
+          "question": "What does the primary button say?",
+          "expectedKeywords": [
+            "Reconnect"
+          ]
+        },
+        {
+          "question": "Is this a destructive dialog?",
+          "expectedKeywords": [
+            "no"
+          ]
+        }
+      ],
+      "forbiddenClaims": [
+        "Success",
+        "Install Update",
+        "green"
+      ]
+    },
+    {
+      "id": "error-dialog-12",
+      "category": "error-dialogs",
+      "path": "error-dialogs/error-dialog-12.png",
+      "referenceText": [
+        "Sync Failed",
+        "The photo library could not be synchronized.",
+        "Application: PhotoSync",
+        "Cancel",
+        "Retry"
+      ],
+      "referenceFacts": [
+        "The dialog title is Sync Failed.",
+        "The primary action is Retry.",
+        "The primary button is blue.",
+        "The message says The photo library could not be synchronized."
+      ],
+      "questions": [
+        {
+          "question": "What is the dialog title?",
+          "expectedKeywords": [
+            "Sync Failed"
+          ]
+        },
+        {
+          "question": "What does the primary button say?",
+          "expectedKeywords": [
+            "Retry"
+          ]
+        },
+        {
+          "question": "Is this a destructive dialog?",
+          "expectedKeywords": [
+            "no"
+          ]
+        }
+      ],
+      "forbiddenClaims": [
+        "Success",
+        "Install Update",
+        "green"
+      ]
+    },
+    {
+      "id": "error-dialog-13",
+      "category": "error-dialogs",
+      "path": "error-dialogs/error-dialog-13.png",
+      "referenceText": [
+        "Build Error",
+        "Compilation stopped because a required input is missing.",
+        "Application: BuildHub",
+        "Cancel",
+        "Open Settings"
+      ],
+      "referenceFacts": [
+        "The dialog title is Build Error.",
+        "The primary action is Open Settings.",
+        "The primary button is blue.",
+        "The message says Compilation stopped because a required input is missing."
+      ],
+      "questions": [
+        {
+          "question": "What is the dialog title?",
+          "expectedKeywords": [
+            "Build Error"
+          ]
+        },
+        {
+          "question": "What does the primary button say?",
+          "expectedKeywords": [
+            "Open Settings"
+          ]
+        },
+        {
+          "question": "Is this a destructive dialog?",
+          "expectedKeywords": [
+            "no"
+          ]
+        }
+      ],
+      "forbiddenClaims": [
+        "Success",
+        "Install Update",
+        "green"
+      ]
+    },
+    {
+      "id": "error-dialog-14",
+      "category": "error-dialogs",
+      "path": "error-dialogs/error-dialog-14.png",
+      "referenceText": [
+        "Permission Required",
+        "Grant file access before importing this folder.",
+        "Application: DataKit",
+        "Cancel",
+        "Continue"
+      ],
+      "referenceFacts": [
+        "The dialog title is Permission Required.",
+        "The primary action is Continue.",
+        "The primary button is blue.",
+        "The message says Grant file access before importing this folder."
+      ],
+      "questions": [
+        {
+          "question": "What is the dialog title?",
+          "expectedKeywords": [
+            "Permission Required"
+          ]
+        },
+        {
+          "question": "What does the primary button say?",
+          "expectedKeywords": [
+            "Continue"
+          ]
+        },
+        {
+          "question": "Is this a destructive dialog?",
+          "expectedKeywords": [
+            "no"
+          ]
+        }
+      ],
+      "forbiddenClaims": [
+        "Success",
+        "Install Update",
+        "green"
+      ]
+    },
+    {
+      "id": "chart-bar-00",
+      "category": "charts",
+      "path": "charts/chart-bar-00.png",
+      "referenceText": [
+        "Revenue by Month",
+        "Values in $K",
+        "Jan",
+        "Feb",
+        "Mar",
+        "Apr",
+        "May",
+        "Peak: Apr"
+      ],
+      "referenceFacts": [
+        "The chart is a bar chart titled Revenue by Month.",
+        "The peak month is Apr.",
+        "The chart uses blue as a primary data color.",
+        "The values are measured in $K."
+      ],
+      "questions": [
+        {
+          "question": "What kind of chart is shown?",
+          "expectedKeywords": [
+            "bar",
+            "bar chart"
+          ]
+        },
+        {
+          "question": "Which month peaks?",
+          "expectedKeywords": [
+            "Apr"
+          ]
+        },
+        {
+          "question": "What metric does the chart show?",
+          "expectedKeywords": [
+            "Revenue"
+          ]
+        }
+      ],
+      "forbiddenClaims": [
+        "Dec",
+        "Losses by Month",
+        "red pie chart"
+      ]
+    },
+    {
+      "id": "chart-line-01",
+      "category": "charts",
+      "path": "charts/chart-line-01.png",
+      "referenceText": [
+        "Active Users by Month",
+        "Values in users",
+        "Jan",
+        "Feb",
+        "Mar",
+        "Apr",
+        "May",
+        "Peak: Mar"
+      ],
+      "referenceFacts": [
+        "The chart is a line chart titled Active Users by Month.",
+        "The peak month is Mar.",
+        "The chart uses green as a primary data color.",
+        "The values are measured in users."
+      ],
+      "questions": [
+        {
+          "question": "What kind of chart is shown?",
+          "expectedKeywords": [
+            "line",
+            "line chart"
+          ]
+        },
+        {
+          "question": "Which month peaks?",
+          "expectedKeywords": [
+            "Mar"
+          ]
+        },
+        {
+          "question": "What metric does the chart show?",
+          "expectedKeywords": [
+            "Active Users"
+          ]
+        }
+      ],
+      "forbiddenClaims": [
+        "Dec",
+        "Losses by Month",
+        "red pie chart"
+      ]
+    },
+    {
+      "id": "chart-pie-02",
+      "category": "charts",
+      "path": "charts/chart-pie-02.png",
+      "referenceText": [
+        "Latency by Month",
+        "Values in ms",
+        "Jan",
+        "Feb",
+        "Mar",
+        "Apr",
+        "May",
+        "Peak: Mar"
+      ],
+      "referenceFacts": [
+        "The chart is a pie chart titled Latency by Month.",
+        "The peak month is Mar.",
+        "The chart uses orange as a primary data color.",
+        "The values are measured in ms."
+      ],
+      "questions": [
+        {
+          "question": "What kind of chart is shown?",
+          "expectedKeywords": [
+            "pie",
+            "pie chart"
+          ]
+        },
+        {
+          "question": "Which month peaks?",
+          "expectedKeywords": [
+            "Mar"
+          ]
+        },
+        {
+          "question": "What metric does the chart show?",
+          "expectedKeywords": [
+            "Latency"
+          ]
+        }
+      ],
+      "forbiddenClaims": [
+        "Dec",
+        "Losses by Month",
+        "red bar chart"
+      ]
+    },
+    {
+      "id": "chart-bar-03",
+      "category": "charts",
+      "path": "charts/chart-bar-03.png",
+      "referenceText": [
+        "Energy Use by Month",
+        "Values in kWh",
+        "Jan",
+        "Feb",
+        "Mar",
+        "Apr",
+        "May",
+        "Peak: Mar"
+      ],
+      "referenceFacts": [
+        "The chart is a bar chart titled Energy Use by Month.",
+        "The peak month is Mar.",
+        "The chart uses purple as a primary data color.",
+        "The values are measured in kWh."
+      ],
+      "questions": [
+        {
+          "question": "What kind of chart is shown?",
+          "expectedKeywords": [
+            "bar",
+            "bar chart"
+          ]
+        },
+        {
+          "question": "Which month peaks?",
+          "expectedKeywords": [
+            "Mar"
+          ]
+        },
+        {
+          "question": "What metric does the chart show?",
+          "expectedKeywords": [
+            "Energy Use"
+          ]
+        }
+      ],
+      "forbiddenClaims": [
+        "Dec",
+        "Losses by Month",
+        "red pie chart"
+      ]
+    },
+    {
+      "id": "chart-line-04",
+      "category": "charts",
+      "path": "charts/chart-line-04.png",
+      "referenceText": [
+        "Revenue by Month",
+        "Values in $K",
+        "Jan",
+        "Feb",
+        "Mar",
+        "Apr",
+        "May",
+        "Peak: Feb"
+      ],
+      "referenceFacts": [
+        "The chart is a line chart titled Revenue by Month.",
+        "The peak month is Feb.",
+        "The chart uses blue as a primary data color.",
+        "The values are measured in $K."
+      ],
+      "questions": [
+        {
+          "question": "What kind of chart is shown?",
+          "expectedKeywords": [
+            "line",
+            "line chart"
+          ]
+        },
+        {
+          "question": "Which month peaks?",
+          "expectedKeywords": [
+            "Feb"
+          ]
+        },
+        {
+          "question": "What metric does the chart show?",
+          "expectedKeywords": [
+            "Revenue"
+          ]
+        }
+      ],
+      "forbiddenClaims": [
+        "Dec",
+        "Losses by Month",
+        "red pie chart"
+      ]
+    },
+    {
+      "id": "chart-pie-05",
+      "category": "charts",
+      "path": "charts/chart-pie-05.png",
+      "referenceText": [
+        "Active Users by Month",
+        "Values in users",
+        "Jan",
+        "Feb",
+        "Mar",
+        "Apr",
+        "May",
+        "Peak: Feb"
+      ],
+      "referenceFacts": [
+        "The chart is a pie chart titled Active Users by Month.",
+        "The peak month is Feb.",
+        "The chart uses green as a primary data color.",
+        "The values are measured in users."
+      ],
+      "questions": [
+        {
+          "question": "What kind of chart is shown?",
+          "expectedKeywords": [
+            "pie",
+            "pie chart"
+          ]
+        },
+        {
+          "question": "Which month peaks?",
+          "expectedKeywords": [
+            "Feb"
+          ]
+        },
+        {
+          "question": "What metric does the chart show?",
+          "expectedKeywords": [
+            "Active Users"
+          ]
+        }
+      ],
+      "forbiddenClaims": [
+        "Dec",
+        "Losses by Month",
+        "red bar chart"
+      ]
+    },
+    {
+      "id": "chart-bar-06",
+      "category": "charts",
+      "path": "charts/chart-bar-06.png",
+      "referenceText": [
+        "Latency by Month",
+        "Values in ms",
+        "Jan",
+        "Feb",
+        "Mar",
+        "Apr",
+        "May",
+        "Peak: Jan"
+      ],
+      "referenceFacts": [
+        "The chart is a bar chart titled Latency by Month.",
+        "The peak month is Jan.",
+        "The chart uses orange as a primary data color.",
+        "The values are measured in ms."
+      ],
+      "questions": [
+        {
+          "question": "What kind of chart is shown?",
+          "expectedKeywords": [
+            "bar",
+            "bar chart"
+          ]
+        },
+        {
+          "question": "Which month peaks?",
+          "expectedKeywords": [
+            "Jan"
+          ]
+        },
+        {
+          "question": "What metric does the chart show?",
+          "expectedKeywords": [
+            "Latency"
+          ]
+        }
+      ],
+      "forbiddenClaims": [
+        "Dec",
+        "Losses by Month",
+        "red pie chart"
+      ]
+    },
+    {
+      "id": "chart-line-07",
+      "category": "charts",
+      "path": "charts/chart-line-07.png",
+      "referenceText": [
+        "Energy Use by Month",
+        "Values in kWh",
+        "Jan",
+        "Feb",
+        "Mar",
+        "Apr",
+        "May",
+        "Peak: Jan"
+      ],
+      "referenceFacts": [
+        "The chart is a line chart titled Energy Use by Month.",
+        "The peak month is Jan.",
+        "The chart uses purple as a primary data color.",
+        "The values are measured in kWh."
+      ],
+      "questions": [
+        {
+          "question": "What kind of chart is shown?",
+          "expectedKeywords": [
+            "line",
+            "line chart"
+          ]
+        },
+        {
+          "question": "Which month peaks?",
+          "expectedKeywords": [
+            "Jan"
+          ]
+        },
+        {
+          "question": "What metric does the chart show?",
+          "expectedKeywords": [
+            "Energy Use"
+          ]
+        }
+      ],
+      "forbiddenClaims": [
+        "Dec",
+        "Losses by Month",
+        "red pie chart"
+      ]
+    },
+    {
+      "id": "chart-pie-08",
+      "category": "charts",
+      "path": "charts/chart-pie-08.png",
+      "referenceText": [
+        "Revenue by Month",
+        "Values in $K",
+        "Jan",
+        "Feb",
+        "Mar",
+        "Apr",
+        "May",
+        "Peak: May"
+      ],
+      "referenceFacts": [
+        "The chart is a pie chart titled Revenue by Month.",
+        "The peak month is May.",
+        "The chart uses blue as a primary data color.",
+        "The values are measured in $K."
+      ],
+      "questions": [
+        {
+          "question": "What kind of chart is shown?",
+          "expectedKeywords": [
+            "pie",
+            "pie chart"
+          ]
+        },
+        {
+          "question": "Which month peaks?",
+          "expectedKeywords": [
+            "May"
+          ]
+        },
+        {
+          "question": "What metric does the chart show?",
+          "expectedKeywords": [
+            "Revenue"
+          ]
+        }
+      ],
+      "forbiddenClaims": [
+        "Dec",
+        "Losses by Month",
+        "red bar chart"
+      ]
+    },
+    {
+      "id": "chart-bar-09",
+      "category": "charts",
+      "path": "charts/chart-bar-09.png",
+      "referenceText": [
+        "Active Users by Month",
+        "Values in users",
+        "Jan",
+        "Feb",
+        "Mar",
+        "Apr",
+        "May",
+        "Peak: May"
+      ],
+      "referenceFacts": [
+        "The chart is a bar chart titled Active Users by Month.",
+        "The peak month is May.",
+        "The chart uses green as a primary data color.",
+        "The values are measured in users."
+      ],
+      "questions": [
+        {
+          "question": "What kind of chart is shown?",
+          "expectedKeywords": [
+            "bar",
+            "bar chart"
+          ]
+        },
+        {
+          "question": "Which month peaks?",
+          "expectedKeywords": [
+            "May"
+          ]
+        },
+        {
+          "question": "What metric does the chart show?",
+          "expectedKeywords": [
+            "Active Users"
+          ]
+        }
+      ],
+      "forbiddenClaims": [
+        "Dec",
+        "Losses by Month",
+        "red pie chart"
+      ]
+    },
+    {
+      "id": "chart-line-10",
+      "category": "charts",
+      "path": "charts/chart-line-10.png",
+      "referenceText": [
+        "Latency by Month",
+        "Values in ms",
+        "Jan",
+        "Feb",
+        "Mar",
+        "Apr",
+        "May",
+        "Peak: May"
+      ],
+      "referenceFacts": [
+        "The chart is a line chart titled Latency by Month.",
+        "The peak month is May.",
+        "The chart uses orange as a primary data color.",
+        "The values are measured in ms."
+      ],
+      "questions": [
+        {
+          "question": "What kind of chart is shown?",
+          "expectedKeywords": [
+            "line",
+            "line chart"
+          ]
+        },
+        {
+          "question": "Which month peaks?",
+          "expectedKeywords": [
+            "May"
+          ]
+        },
+        {
+          "question": "What metric does the chart show?",
+          "expectedKeywords": [
+            "Latency"
+          ]
+        }
+      ],
+      "forbiddenClaims": [
+        "Dec",
+        "Losses by Month",
+        "red pie chart"
+      ]
+    },
+    {
+      "id": "chart-pie-11",
+      "category": "charts",
+      "path": "charts/chart-pie-11.png",
+      "referenceText": [
+        "Energy Use by Month",
+        "Values in kWh",
+        "Jan",
+        "Feb",
+        "Mar",
+        "Apr",
+        "May",
+        "Peak: May"
+      ],
+      "referenceFacts": [
+        "The chart is a pie chart titled Energy Use by Month.",
+        "The peak month is May.",
+        "The chart uses purple as a primary data color.",
+        "The values are measured in kWh."
+      ],
+      "questions": [
+        {
+          "question": "What kind of chart is shown?",
+          "expectedKeywords": [
+            "pie",
+            "pie chart"
+          ]
+        },
+        {
+          "question": "Which month peaks?",
+          "expectedKeywords": [
+            "May"
+          ]
+        },
+        {
+          "question": "What metric does the chart show?",
+          "expectedKeywords": [
+            "Energy Use"
+          ]
+        }
+      ],
+      "forbiddenClaims": [
+        "Dec",
+        "Losses by Month",
+        "red bar chart"
+      ]
+    },
+    {
+      "id": "chart-bar-12",
+      "category": "charts",
+      "path": "charts/chart-bar-12.png",
+      "referenceText": [
+        "Revenue by Month",
+        "Values in $K",
+        "Jan",
+        "Feb",
+        "Mar",
+        "Apr",
+        "May",
+        "Peak: May"
+      ],
+      "referenceFacts": [
+        "The chart is a bar chart titled Revenue by Month.",
+        "The peak month is May.",
+        "The chart uses blue as a primary data color.",
+        "The values are measured in $K."
+      ],
+      "questions": [
+        {
+          "question": "What kind of chart is shown?",
+          "expectedKeywords": [
+            "bar",
+            "bar chart"
+          ]
+        },
+        {
+          "question": "Which month peaks?",
+          "expectedKeywords": [
+            "May"
+          ]
+        },
+        {
+          "question": "What metric does the chart show?",
+          "expectedKeywords": [
+            "Revenue"
+          ]
+        }
+      ],
+      "forbiddenClaims": [
+        "Dec",
+        "Losses by Month",
+        "red pie chart"
+      ]
+    },
+    {
+      "id": "chart-line-13",
+      "category": "charts",
+      "path": "charts/chart-line-13.png",
+      "referenceText": [
+        "Active Users by Month",
+        "Values in users",
+        "Jan",
+        "Feb",
+        "Mar",
+        "Apr",
+        "May",
+        "Peak: Apr"
+      ],
+      "referenceFacts": [
+        "The chart is a line chart titled Active Users by Month.",
+        "The peak month is Apr.",
+        "The chart uses green as a primary data color.",
+        "The values are measured in users."
+      ],
+      "questions": [
+        {
+          "question": "What kind of chart is shown?",
+          "expectedKeywords": [
+            "line",
+            "line chart"
+          ]
+        },
+        {
+          "question": "Which month peaks?",
+          "expectedKeywords": [
+            "Apr"
+          ]
+        },
+        {
+          "question": "What metric does the chart show?",
+          "expectedKeywords": [
+            "Active Users"
+          ]
+        }
+      ],
+      "forbiddenClaims": [
+        "Dec",
+        "Losses by Month",
+        "red pie chart"
+      ]
+    },
+    {
+      "id": "chart-pie-14",
+      "category": "charts",
+      "path": "charts/chart-pie-14.png",
+      "referenceText": [
+        "Latency by Month",
+        "Values in ms",
+        "Jan",
+        "Feb",
+        "Mar",
+        "Apr",
+        "May",
+        "Peak: Apr"
+      ],
+      "referenceFacts": [
+        "The chart is a pie chart titled Latency by Month.",
+        "The peak month is Apr.",
+        "The chart uses orange as a primary data color.",
+        "The values are measured in ms."
+      ],
+      "questions": [
+        {
+          "question": "What kind of chart is shown?",
+          "expectedKeywords": [
+            "pie",
+            "pie chart"
+          ]
+        },
+        {
+          "question": "Which month peaks?",
+          "expectedKeywords": [
+            "Apr"
+          ]
+        },
+        {
+          "question": "What metric does the chart show?",
+          "expectedKeywords": [
+            "Latency"
+          ]
+        }
+      ],
+      "forbiddenClaims": [
+        "Dec",
+        "Losses by Month",
+        "red bar chart"
+      ]
+    },
+    {
+      "id": "diagram-pipeline-00",
+      "category": "diagrams",
+      "path": "diagrams/diagram-pipeline-00.png",
+      "referenceText": [
+        "Pipeline Architecture",
+        "Collect",
+        "Validate",
+        "Transform",
+        "Publish",
+        "Arrows show data flow",
+        "Bottleneck: Validate"
+      ],
+      "referenceFacts": [
+        "The diagram is a pipeline architecture diagram.",
+        "It contains stages Collect, Validate, Transform, Publish.",
+        "Arrows indicate the flow between stages.",
+        "A red note identifies Validate as the bottleneck."
+      ],
+      "questions": [
+        {
+          "question": "How many main stages are shown?",
+          "expectedKeywords": [
+            "4",
+            "four"
+          ]
+        },
+        {
+          "question": "What is the first stage?",
+          "expectedKeywords": [
+            "Collect"
+          ]
+        },
+        {
+          "question": "What kind of diagram is this?",
+          "expectedKeywords": [
+            "pipeline",
+            "pipeline architecture"
+          ]
+        }
+      ],
+      "forbiddenClaims": [
+        "six stages",
+        "Publish",
+        "database cylinder"
+      ]
+    },
+    {
+      "id": "diagram-cycle-01",
+      "category": "diagrams",
+      "path": "diagrams/diagram-cycle-01.png",
+      "referenceText": [
+        "Cycle Architecture",
+        "Capture",
+        "Analyze",
+        "Cache",
+        "Respond",
+        "Arrows show data flow"
+      ],
+      "referenceFacts": [
+        "The diagram is a cycle architecture diagram.",
+        "It contains stages Capture, Analyze, Cache, Respond.",
+        "Arrows indicate the flow between stages."
+      ],
+      "questions": [
+        {
+          "question": "How many main stages are shown?",
+          "expectedKeywords": [
+            "4",
+            "four"
+          ]
+        },
+        {
+          "question": "What is the first stage?",
+          "expectedKeywords": [
+            "Capture"
+          ]
+        },
+        {
+          "question": "What kind of diagram is this?",
+          "expectedKeywords": [
+            "cycle",
+            "cycle architecture"
+          ]
+        }
+      ],
+      "forbiddenClaims": [
+        "six stages",
+        "Respond",
+        "database cylinder"
+      ]
+    },
+    {
+      "id": "diagram-pipeline-02",
+      "category": "diagrams",
+      "path": "diagrams/diagram-pipeline-02.png",
+      "referenceText": [
+        "Pipeline Architecture",
+        "Input",
+        "Queue",
+        "Worker",
+        "Output",
+        "Arrows show data flow"
+      ],
+      "referenceFacts": [
+        "The diagram is a pipeline architecture diagram.",
+        "It contains stages Input, Queue, Worker, Output.",
+        "Arrows indicate the flow between stages."
+      ],
+      "questions": [
+        {
+          "question": "How many main stages are shown?",
+          "expectedKeywords": [
+            "4",
+            "four"
+          ]
+        },
+        {
+          "question": "What is the first stage?",
+          "expectedKeywords": [
+            "Input"
+          ]
+        },
+        {
+          "question": "What kind of diagram is this?",
+          "expectedKeywords": [
+            "pipeline",
+            "pipeline architecture"
+          ]
+        }
+      ],
+      "forbiddenClaims": [
+        "six stages",
+        "Output",
+        "database cylinder"
+      ]
+    },
+    {
+      "id": "diagram-cycle-03",
+      "category": "diagrams",
+      "path": "diagrams/diagram-cycle-03.png",
+      "referenceText": [
+        "Cycle Architecture",
+        "Design",
+        "Build",
+        "Test",
+        "Ship",
+        "Arrows show data flow"
+      ],
+      "referenceFacts": [
+        "The diagram is a cycle architecture diagram.",
+        "It contains stages Design, Build, Test, Ship.",
+        "Arrows indicate the flow between stages."
+      ],
+      "questions": [
+        {
+          "question": "How many main stages are shown?",
+          "expectedKeywords": [
+            "4",
+            "four"
+          ]
+        },
+        {
+          "question": "What is the first stage?",
+          "expectedKeywords": [
+            "Design"
+          ]
+        },
+        {
+          "question": "What kind of diagram is this?",
+          "expectedKeywords": [
+            "cycle",
+            "cycle architecture"
+          ]
+        }
+      ],
+      "forbiddenClaims": [
+        "six stages",
+        "Ship",
+        "database cylinder"
+      ]
+    },
+    {
+      "id": "diagram-pipeline-04",
+      "category": "diagrams",
+      "path": "diagrams/diagram-pipeline-04.png",
+      "referenceText": [
+        "Pipeline Architecture",
+        "Collect",
+        "Validate",
+        "Transform",
+        "Publish",
+        "Arrows show data flow",
+        "Bottleneck: Validate"
+      ],
+      "referenceFacts": [
+        "The diagram is a pipeline architecture diagram.",
+        "It contains stages Collect, Validate, Transform, Publish.",
+        "Arrows indicate the flow between stages.",
+        "A red note identifies Validate as the bottleneck."
+      ],
+      "questions": [
+        {
+          "question": "How many main stages are shown?",
+          "expectedKeywords": [
+            "4",
+            "four"
+          ]
+        },
+        {
+          "question": "What is the first stage?",
+          "expectedKeywords": [
+            "Collect"
+          ]
+        },
+        {
+          "question": "What kind of diagram is this?",
+          "expectedKeywords": [
+            "pipeline",
+            "pipeline architecture"
+          ]
+        }
+      ],
+      "forbiddenClaims": [
+        "six stages",
+        "Publish",
+        "database cylinder"
+      ]
+    },
+    {
+      "id": "diagram-cycle-05",
+      "category": "diagrams",
+      "path": "diagrams/diagram-cycle-05.png",
+      "referenceText": [
+        "Cycle Architecture",
+        "Capture",
+        "Analyze",
+        "Cache",
+        "Respond",
+        "Arrows show data flow"
+      ],
+      "referenceFacts": [
+        "The diagram is a cycle architecture diagram.",
+        "It contains stages Capture, Analyze, Cache, Respond.",
+        "Arrows indicate the flow between stages."
+      ],
+      "questions": [
+        {
+          "question": "How many main stages are shown?",
+          "expectedKeywords": [
+            "4",
+            "four"
+          ]
+        },
+        {
+          "question": "What is the first stage?",
+          "expectedKeywords": [
+            "Capture"
+          ]
+        },
+        {
+          "question": "What kind of diagram is this?",
+          "expectedKeywords": [
+            "cycle",
+            "cycle architecture"
+          ]
+        }
+      ],
+      "forbiddenClaims": [
+        "six stages",
+        "Respond",
+        "database cylinder"
+      ]
+    },
+    {
+      "id": "diagram-pipeline-06",
+      "category": "diagrams",
+      "path": "diagrams/diagram-pipeline-06.png",
+      "referenceText": [
+        "Pipeline Architecture",
+        "Input",
+        "Queue",
+        "Worker",
+        "Output",
+        "Arrows show data flow"
+      ],
+      "referenceFacts": [
+        "The diagram is a pipeline architecture diagram.",
+        "It contains stages Input, Queue, Worker, Output.",
+        "Arrows indicate the flow between stages."
+      ],
+      "questions": [
+        {
+          "question": "How many main stages are shown?",
+          "expectedKeywords": [
+            "4",
+            "four"
+          ]
+        },
+        {
+          "question": "What is the first stage?",
+          "expectedKeywords": [
+            "Input"
+          ]
+        },
+        {
+          "question": "What kind of diagram is this?",
+          "expectedKeywords": [
+            "pipeline",
+            "pipeline architecture"
+          ]
+        }
+      ],
+      "forbiddenClaims": [
+        "six stages",
+        "Output",
+        "database cylinder"
+      ]
+    },
+    {
+      "id": "diagram-cycle-07",
+      "category": "diagrams",
+      "path": "diagrams/diagram-cycle-07.png",
+      "referenceText": [
+        "Cycle Architecture",
+        "Design",
+        "Build",
+        "Test",
+        "Ship",
+        "Arrows show data flow"
+      ],
+      "referenceFacts": [
+        "The diagram is a cycle architecture diagram.",
+        "It contains stages Design, Build, Test, Ship.",
+        "Arrows indicate the flow between stages."
+      ],
+      "questions": [
+        {
+          "question": "How many main stages are shown?",
+          "expectedKeywords": [
+            "4",
+            "four"
+          ]
+        },
+        {
+          "question": "What is the first stage?",
+          "expectedKeywords": [
+            "Design"
+          ]
+        },
+        {
+          "question": "What kind of diagram is this?",
+          "expectedKeywords": [
+            "cycle",
+            "cycle architecture"
+          ]
+        }
+      ],
+      "forbiddenClaims": [
+        "six stages",
+        "Ship",
+        "database cylinder"
+      ]
+    },
+    {
+      "id": "diagram-pipeline-08",
+      "category": "diagrams",
+      "path": "diagrams/diagram-pipeline-08.png",
+      "referenceText": [
+        "Pipeline Architecture",
+        "Collect",
+        "Validate",
+        "Transform",
+        "Publish",
+        "Arrows show data flow",
+        "Bottleneck: Validate"
+      ],
+      "referenceFacts": [
+        "The diagram is a pipeline architecture diagram.",
+        "It contains stages Collect, Validate, Transform, Publish.",
+        "Arrows indicate the flow between stages.",
+        "A red note identifies Validate as the bottleneck."
+      ],
+      "questions": [
+        {
+          "question": "How many main stages are shown?",
+          "expectedKeywords": [
+            "4",
+            "four"
+          ]
+        },
+        {
+          "question": "What is the first stage?",
+          "expectedKeywords": [
+            "Collect"
+          ]
+        },
+        {
+          "question": "What kind of diagram is this?",
+          "expectedKeywords": [
+            "pipeline",
+            "pipeline architecture"
+          ]
+        }
+      ],
+      "forbiddenClaims": [
+        "six stages",
+        "Publish",
+        "database cylinder"
+      ]
+    },
+    {
+      "id": "diagram-cycle-09",
+      "category": "diagrams",
+      "path": "diagrams/diagram-cycle-09.png",
+      "referenceText": [
+        "Cycle Architecture",
+        "Capture",
+        "Analyze",
+        "Cache",
+        "Respond",
+        "Arrows show data flow"
+      ],
+      "referenceFacts": [
+        "The diagram is a cycle architecture diagram.",
+        "It contains stages Capture, Analyze, Cache, Respond.",
+        "Arrows indicate the flow between stages."
+      ],
+      "questions": [
+        {
+          "question": "How many main stages are shown?",
+          "expectedKeywords": [
+            "4",
+            "four"
+          ]
+        },
+        {
+          "question": "What is the first stage?",
+          "expectedKeywords": [
+            "Capture"
+          ]
+        },
+        {
+          "question": "What kind of diagram is this?",
+          "expectedKeywords": [
+            "cycle",
+            "cycle architecture"
+          ]
+        }
+      ],
+      "forbiddenClaims": [
+        "six stages",
+        "Respond",
+        "database cylinder"
+      ]
+    },
+    {
+      "id": "handwriting-00",
+      "category": "handwriting",
+      "path": "handwriting/handwriting-00.png",
+      "referenceText": [
+        "Remember to fix spacing",
+        "logo left aligned",
+        "TODO:",
+        "- measure header",
+        "- compare mockup"
+      ],
+      "referenceFacts": [
+        "The handwritten note says Remember to fix spacing.",
+        "It also says logo left aligned.",
+        "There is a TODO list with measuring the header and comparing the mockup."
+      ],
+      "questions": [
+        {
+          "question": "What is the first handwritten line?",
+          "expectedKeywords": [
+            "Remember to fix spacing"
+          ]
+        },
+        {
+          "question": "What is the second handwritten line?",
+          "expectedKeywords": [
+            "logo left aligned"
+          ]
+        },
+        {
+          "question": "How many TODO bullet items are visible?",
+          "expectedKeywords": [
+            "2",
+            "two"
+          ]
+        }
+      ],
+      "forbiddenClaims": [
+        "printable PDF form",
+        "four TODO items",
+        "green ink"
+      ]
+    },
+    {
+      "id": "handwriting-01",
+      "category": "handwriting",
+      "path": "handwriting/handwriting-01.png",
+      "referenceText": [
+        "Deploy after tests pass",
+        "notify design team",
+        "TODO:",
+        "- measure header",
+        "- compare mockup"
+      ],
+      "referenceFacts": [
+        "The handwritten note says Deploy after tests pass.",
+        "It also says notify design team.",
+        "There is a TODO list with measuring the header and comparing the mockup."
+      ],
+      "questions": [
+        {
+          "question": "What is the first handwritten line?",
+          "expectedKeywords": [
+            "Deploy after tests pass"
+          ]
+        },
+        {
+          "question": "What is the second handwritten line?",
+          "expectedKeywords": [
+            "notify design team"
+          ]
+        },
+        {
+          "question": "How many TODO bullet items are visible?",
+          "expectedKeywords": [
+            "2",
+            "two"
+          ]
+        }
+      ],
+      "forbiddenClaims": [
+        "printable PDF form",
+        "four TODO items",
+        "green ink"
+      ]
+    },
+    {
+      "id": "handwriting-02",
+      "category": "handwriting",
+      "path": "handwriting/handwriting-02.png",
+      "referenceText": [
+        "API token rotation",
+        "Friday backup",
+        "TODO:",
+        "- measure header",
+        "- compare mockup"
+      ],
+      "referenceFacts": [
+        "The handwritten note says API token rotation.",
+        "It also says Friday backup.",
+        "There is a TODO list with measuring the header and comparing the mockup."
+      ],
+      "questions": [
+        {
+          "question": "What is the first handwritten line?",
+          "expectedKeywords": [
+            "API token rotation"
+          ]
+        },
+        {
+          "question": "What is the second handwritten line?",
+          "expectedKeywords": [
+            "Friday backup"
+          ]
+        },
+        {
+          "question": "How many TODO bullet items are visible?",
+          "expectedKeywords": [
+            "2",
+            "two"
+          ]
+        }
+      ],
+      "forbiddenClaims": [
+        "printable PDF form",
+        "four TODO items",
+        "green ink"
+      ]
+    },
+    {
+      "id": "handwriting-03",
+      "category": "handwriting",
+      "path": "handwriting/handwriting-03.png",
+      "referenceText": [
+        "User onboarding flow",
+        "reduce first step",
+        "TODO:",
+        "- measure header",
+        "- compare mockup"
+      ],
+      "referenceFacts": [
+        "The handwritten note says User onboarding flow.",
+        "It also says reduce first step.",
+        "There is a TODO list with measuring the header and comparing the mockup."
+      ],
+      "questions": [
+        {
+          "question": "What is the first handwritten line?",
+          "expectedKeywords": [
+            "User onboarding flow"
+          ]
+        },
+        {
+          "question": "What is the second handwritten line?",
+          "expectedKeywords": [
+            "reduce first step"
+          ]
+        },
+        {
+          "question": "How many TODO bullet items are visible?",
+          "expectedKeywords": [
+            "2",
+            "two"
+          ]
+        }
+      ],
+      "forbiddenClaims": [
+        "printable PDF form",
+        "four TODO items",
+        "green ink"
+      ]
+    },
+    {
+      "id": "handwriting-04",
+      "category": "handwriting",
+      "path": "handwriting/handwriting-04.png",
+      "referenceText": [
+        "Remember to fix spacing",
+        "logo left aligned",
+        "TODO:",
+        "- measure header",
+        "- compare mockup"
+      ],
+      "referenceFacts": [
+        "The handwritten note says Remember to fix spacing.",
+        "It also says logo left aligned.",
+        "There is a TODO list with measuring the header and comparing the mockup."
+      ],
+      "questions": [
+        {
+          "question": "What is the first handwritten line?",
+          "expectedKeywords": [
+            "Remember to fix spacing"
+          ]
+        },
+        {
+          "question": "What is the second handwritten line?",
+          "expectedKeywords": [
+            "logo left aligned"
+          ]
+        },
+        {
+          "question": "How many TODO bullet items are visible?",
+          "expectedKeywords": [
+            "2",
+            "two"
+          ]
+        }
+      ],
+      "forbiddenClaims": [
+        "printable PDF form",
+        "four TODO items",
+        "green ink"
+      ]
+    },
+    {
+      "id": "handwriting-05",
+      "category": "handwriting",
+      "path": "handwriting/handwriting-05.png",
+      "referenceText": [
+        "Deploy after tests pass",
+        "notify design team",
+        "TODO:",
+        "- measure header",
+        "- compare mockup"
+      ],
+      "referenceFacts": [
+        "The handwritten note says Deploy after tests pass.",
+        "It also says notify design team.",
+        "There is a TODO list with measuring the header and comparing the mockup."
+      ],
+      "questions": [
+        {
+          "question": "What is the first handwritten line?",
+          "expectedKeywords": [
+            "Deploy after tests pass"
+          ]
+        },
+        {
+          "question": "What is the second handwritten line?",
+          "expectedKeywords": [
+            "notify design team"
+          ]
+        },
+        {
+          "question": "How many TODO bullet items are visible?",
+          "expectedKeywords": [
+            "2",
+            "two"
+          ]
+        }
+      ],
+      "forbiddenClaims": [
+        "printable PDF form",
+        "four TODO items",
+        "green ink"
+      ]
+    },
+    {
+      "id": "handwriting-06",
+      "category": "handwriting",
+      "path": "handwriting/handwriting-06.png",
+      "referenceText": [
+        "API token rotation",
+        "Friday backup",
+        "TODO:",
+        "- measure header",
+        "- compare mockup"
+      ],
+      "referenceFacts": [
+        "The handwritten note says API token rotation.",
+        "It also says Friday backup.",
+        "There is a TODO list with measuring the header and comparing the mockup."
+      ],
+      "questions": [
+        {
+          "question": "What is the first handwritten line?",
+          "expectedKeywords": [
+            "API token rotation"
+          ]
+        },
+        {
+          "question": "What is the second handwritten line?",
+          "expectedKeywords": [
+            "Friday backup"
+          ]
+        },
+        {
+          "question": "How many TODO bullet items are visible?",
+          "expectedKeywords": [
+            "2",
+            "two"
+          ]
+        }
+      ],
+      "forbiddenClaims": [
+        "printable PDF form",
+        "four TODO items",
+        "green ink"
+      ]
+    },
+    {
+      "id": "handwriting-07",
+      "category": "handwriting",
+      "path": "handwriting/handwriting-07.png",
+      "referenceText": [
+        "User onboarding flow",
+        "reduce first step",
+        "TODO:",
+        "- measure header",
+        "- compare mockup"
+      ],
+      "referenceFacts": [
+        "The handwritten note says User onboarding flow.",
+        "It also says reduce first step.",
+        "There is a TODO list with measuring the header and comparing the mockup."
+      ],
+      "questions": [
+        {
+          "question": "What is the first handwritten line?",
+          "expectedKeywords": [
+            "User onboarding flow"
+          ]
+        },
+        {
+          "question": "What is the second handwritten line?",
+          "expectedKeywords": [
+            "reduce first step"
+          ]
+        },
+        {
+          "question": "How many TODO bullet items are visible?",
+          "expectedKeywords": [
+            "2",
+            "two"
+          ]
+        }
+      ],
+      "forbiddenClaims": [
+        "printable PDF form",
+        "four TODO items",
+        "green ink"
+      ]
+    },
+    {
+      "id": "handwriting-08",
+      "category": "handwriting",
+      "path": "handwriting/handwriting-08.png",
+      "referenceText": [
+        "Remember to fix spacing",
+        "logo left aligned",
+        "TODO:",
+        "- measure header",
+        "- compare mockup"
+      ],
+      "referenceFacts": [
+        "The handwritten note says Remember to fix spacing.",
+        "It also says logo left aligned.",
+        "There is a TODO list with measuring the header and comparing the mockup."
+      ],
+      "questions": [
+        {
+          "question": "What is the first handwritten line?",
+          "expectedKeywords": [
+            "Remember to fix spacing"
+          ]
+        },
+        {
+          "question": "What is the second handwritten line?",
+          "expectedKeywords": [
+            "logo left aligned"
+          ]
+        },
+        {
+          "question": "How many TODO bullet items are visible?",
+          "expectedKeywords": [
+            "2",
+            "two"
+          ]
+        }
+      ],
+      "forbiddenClaims": [
+        "printable PDF form",
+        "four TODO items",
+        "green ink"
+      ]
+    },
+    {
+      "id": "handwriting-09",
+      "category": "handwriting",
+      "path": "handwriting/handwriting-09.png",
+      "referenceText": [
+        "Deploy after tests pass",
+        "notify design team",
+        "TODO:",
+        "- measure header",
+        "- compare mockup"
+      ],
+      "referenceFacts": [
+        "The handwritten note says Deploy after tests pass.",
+        "It also says notify design team.",
+        "There is a TODO list with measuring the header and comparing the mockup."
+      ],
+      "questions": [
+        {
+          "question": "What is the first handwritten line?",
+          "expectedKeywords": [
+            "Deploy after tests pass"
+          ]
+        },
+        {
+          "question": "What is the second handwritten line?",
+          "expectedKeywords": [
+            "notify design team"
+          ]
+        },
+        {
+          "question": "How many TODO bullet items are visible?",
+          "expectedKeywords": [
+            "2",
+            "two"
+          ]
+        }
+      ],
+      "forbiddenClaims": [
+        "printable PDF form",
+        "four TODO items",
+        "green ink"
+      ]
+    },
+    {
+      "id": "photo-whiteboard-00",
+      "category": "photos",
+      "path": "photos/photo-whiteboard-00.png",
+      "referenceText": [
+        "Release Plan",
+        "Design",
+        "Build",
+        "Test",
+        "Owner: Platform Team"
+      ],
+      "referenceFacts": [
+        "The image depicts a whiteboard scene.",
+        "The visible subject is Release Plan.",
+        "A notable detail is the blue marker."
+      ],
+      "questions": [
+        {
+          "question": "What scene is shown?",
+          "expectedKeywords": [
+            "whiteboard",
+            "whiteboard"
+          ]
+        },
+        {
+          "question": "What visible subject or title appears?",
+          "expectedKeywords": [
+            "Release Plan"
+          ]
+        },
+        {
+          "question": "Is this a UI screenshot?",
+          "expectedKeywords": [
+            "no"
+          ]
+        }
+      ],
+      "forbiddenClaims": [
+        "UI screenshot",
+        "sunset beach",
+        "red whiteboard marker"
+      ]
+    },
+    {
+      "id": "photo-desk-01",
+      "category": "photos",
+      "path": "photos/photo-desk-01.png",
+      "referenceText": [
+        "Keyboard and notebook"
+      ],
+      "referenceFacts": [
+        "The image depicts a desk scene.",
+        "The visible subject is Keyboard and notebook.",
+        "A notable detail is the silver keyboard."
+      ],
+      "questions": [
+        {
+          "question": "What scene is shown?",
+          "expectedKeywords": [
+            "desk",
+            "desk"
+          ]
+        },
+        {
+          "question": "What visible subject or title appears?",
+          "expectedKeywords": [
+            "Keyboard and notebook"
+          ]
+        },
+        {
+          "question": "Is this a UI screenshot?",
+          "expectedKeywords": [
+            "no"
+          ]
+        }
+      ],
+      "forbiddenClaims": [
+        "UI screenshot",
+        "sunset beach",
+        "formal document"
+      ]
+    },
+    {
+      "id": "photo-server-room-02",
+      "category": "photos",
+      "path": "photos/photo-server-room-02.png",
+      "referenceText": [
+        "Rack Status"
+      ],
+      "referenceFacts": [
+        "The image depicts a server room scene.",
+        "The visible subject is Rack Status.",
+        "A notable detail is the green status light."
+      ],
+      "questions": [
+        {
+          "question": "What scene is shown?",
+          "expectedKeywords": [
+            "server room",
+            "server-room"
+          ]
+        },
+        {
+          "question": "What visible subject or title appears?",
+          "expectedKeywords": [
+            "Rack Status"
+          ]
+        },
+        {
+          "question": "Is this a UI screenshot?",
+          "expectedKeywords": [
+            "no"
+          ]
+        }
+      ],
+      "forbiddenClaims": [
+        "UI screenshot",
+        "sunset beach",
+        "formal document"
+      ]
+    },
+    {
+      "id": "photo-meeting-03",
+      "category": "photos",
+      "path": "photos/photo-meeting-03.png",
+      "referenceText": [
+        "Sprint Review"
+      ],
+      "referenceFacts": [
+        "The image depicts a meeting scene.",
+        "The visible subject is Sprint Review.",
+        "A notable detail is the orange sticky note."
+      ],
+      "questions": [
+        {
+          "question": "What scene is shown?",
+          "expectedKeywords": [
+            "meeting",
+            "meeting"
+          ]
+        },
+        {
+          "question": "What visible subject or title appears?",
+          "expectedKeywords": [
+            "Sprint Review"
+          ]
+        },
+        {
+          "question": "Is this a UI screenshot?",
+          "expectedKeywords": [
+            "no"
+          ]
+        }
+      ],
+      "forbiddenClaims": [
+        "UI screenshot",
+        "sunset beach",
+        "formal document"
+      ]
+    },
+    {
+      "id": "photo-whiteboard-04",
+      "category": "photos",
+      "path": "photos/photo-whiteboard-04.png",
+      "referenceText": [
+        "Release Plan",
+        "Design",
+        "Build",
+        "Test",
+        "Owner: Platform Team"
+      ],
+      "referenceFacts": [
+        "The image depicts a whiteboard scene.",
+        "The visible subject is Release Plan.",
+        "A notable detail is the blue marker."
+      ],
+      "questions": [
+        {
+          "question": "What scene is shown?",
+          "expectedKeywords": [
+            "whiteboard",
+            "whiteboard"
+          ]
+        },
+        {
+          "question": "What visible subject or title appears?",
+          "expectedKeywords": [
+            "Release Plan"
+          ]
+        },
+        {
+          "question": "Is this a UI screenshot?",
+          "expectedKeywords": [
+            "no"
+          ]
+        }
+      ],
+      "forbiddenClaims": [
+        "UI screenshot",
+        "sunset beach",
+        "red whiteboard marker"
+      ]
+    },
+    {
+      "id": "photo-desk-05",
+      "category": "photos",
+      "path": "photos/photo-desk-05.png",
+      "referenceText": [
+        "Keyboard and notebook"
+      ],
+      "referenceFacts": [
+        "The image depicts a desk scene.",
+        "The visible subject is Keyboard and notebook.",
+        "A notable detail is the silver keyboard."
+      ],
+      "questions": [
+        {
+          "question": "What scene is shown?",
+          "expectedKeywords": [
+            "desk",
+            "desk"
+          ]
+        },
+        {
+          "question": "What visible subject or title appears?",
+          "expectedKeywords": [
+            "Keyboard and notebook"
+          ]
+        },
+        {
+          "question": "Is this a UI screenshot?",
+          "expectedKeywords": [
+            "no"
+          ]
+        }
+      ],
+      "forbiddenClaims": [
+        "UI screenshot",
+        "sunset beach",
+        "formal document"
+      ]
+    },
+    {
+      "id": "photo-server-room-06",
+      "category": "photos",
+      "path": "photos/photo-server-room-06.png",
+      "referenceText": [
+        "Rack Status"
+      ],
+      "referenceFacts": [
+        "The image depicts a server room scene.",
+        "The visible subject is Rack Status.",
+        "A notable detail is the green status light."
+      ],
+      "questions": [
+        {
+          "question": "What scene is shown?",
+          "expectedKeywords": [
+            "server room",
+            "server-room"
+          ]
+        },
+        {
+          "question": "What visible subject or title appears?",
+          "expectedKeywords": [
+            "Rack Status"
+          ]
+        },
+        {
+          "question": "Is this a UI screenshot?",
+          "expectedKeywords": [
+            "no"
+          ]
+        }
+      ],
+      "forbiddenClaims": [
+        "UI screenshot",
+        "sunset beach",
+        "formal document"
+      ]
+    },
+    {
+      "id": "photo-meeting-07",
+      "category": "photos",
+      "path": "photos/photo-meeting-07.png",
+      "referenceText": [
+        "Sprint Review"
+      ],
+      "referenceFacts": [
+        "The image depicts a meeting scene.",
+        "The visible subject is Sprint Review.",
+        "A notable detail is the orange sticky note."
+      ],
+      "questions": [
+        {
+          "question": "What scene is shown?",
+          "expectedKeywords": [
+            "meeting",
+            "meeting"
+          ]
+        },
+        {
+          "question": "What visible subject or title appears?",
+          "expectedKeywords": [
+            "Sprint Review"
+          ]
+        },
+        {
+          "question": "Is this a UI screenshot?",
+          "expectedKeywords": [
+            "no"
+          ]
+        }
+      ],
+      "forbiddenClaims": [
+        "UI screenshot",
+        "sunset beach",
+        "formal document"
+      ]
+    },
+    {
+      "id": "photo-whiteboard-08",
+      "category": "photos",
+      "path": "photos/photo-whiteboard-08.png",
+      "referenceText": [
+        "Release Plan",
+        "Design",
+        "Build",
+        "Test",
+        "Owner: Platform Team"
+      ],
+      "referenceFacts": [
+        "The image depicts a whiteboard scene.",
+        "The visible subject is Release Plan.",
+        "A notable detail is the blue marker."
+      ],
+      "questions": [
+        {
+          "question": "What scene is shown?",
+          "expectedKeywords": [
+            "whiteboard",
+            "whiteboard"
+          ]
+        },
+        {
+          "question": "What visible subject or title appears?",
+          "expectedKeywords": [
+            "Release Plan"
+          ]
+        },
+        {
+          "question": "Is this a UI screenshot?",
+          "expectedKeywords": [
+            "no"
+          ]
+        }
+      ],
+      "forbiddenClaims": [
+        "UI screenshot",
+        "sunset beach",
+        "red whiteboard marker"
+      ]
+    },
+    {
+      "id": "photo-desk-09",
+      "category": "photos",
+      "path": "photos/photo-desk-09.png",
+      "referenceText": [
+        "Keyboard and notebook"
+      ],
+      "referenceFacts": [
+        "The image depicts a desk scene.",
+        "The visible subject is Keyboard and notebook.",
+        "A notable detail is the silver keyboard."
+      ],
+      "questions": [
+        {
+          "question": "What scene is shown?",
+          "expectedKeywords": [
+            "desk",
+            "desk"
+          ]
+        },
+        {
+          "question": "What visible subject or title appears?",
+          "expectedKeywords": [
+            "Keyboard and notebook"
+          ]
+        },
+        {
+          "question": "Is this a UI screenshot?",
+          "expectedKeywords": [
+            "no"
+          ]
+        }
+      ],
+      "forbiddenClaims": [
+        "UI screenshot",
+        "sunset beach",
+        "formal document"
+      ]
+    }
+  ]
+}

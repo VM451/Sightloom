@@ -18,7 +18,8 @@ struct SightloomCLI: AsyncParsableCommand {
             DescribeImagesCommand.self,
             CheckAvailabilityCommand.self,
             ClearCacheCommand.self,
-            PrewarmCommand.self
+            PrewarmCommand.self,
+            BenchmarkCommand.self
         ],
         defaultSubcommand: ServeCommand.self
     )
