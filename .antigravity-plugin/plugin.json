@@ -1,0 +1,26 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "sightloom",
+  "displayName": "Sightloom",
+  "version": "0.1.0",
+  "description": "On-device image understanding for text-only coding agents using Apple Intelligence and Vision.",
+  "author": {
+    "name": "VM451",
+    "url": "https://github.com/VM451"
+  },
+  "homepage": "https://github.com/VM451/Sightloom",
+  "repository": "https://github.com/VM451/Sightloom",
+  "keywords": [
+    "vision",
+    "apple-intelligence",
+    "mcp",
+    "ocr",
+    "ui",
+    "privacy"
+  ],
+  "suggestedPrompts": [
+    "Describe this UI screenshot",
+    "Extract the text from this image",
+    "Answer a question about this diagram"
+  ]
+}

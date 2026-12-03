@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "sightloom": {
+      "command": "/usr/bin/env",
+      "args": [
+        "${PLUGIN_ROOT}/bin/sightloom",
+        "serve"
+      ],
+      "cwd": "${PLUGIN_ROOT}"
+    }
+  }
+}
