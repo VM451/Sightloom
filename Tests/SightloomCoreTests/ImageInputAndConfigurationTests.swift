@@ -24,11 +24,12 @@ import Testing
 }
 
 @Test func partialConfigurationDecodesOverDefaults() throws {
-    let json = #"{"defaultDetail":"brief","outputCharacterCap":1234,"ocrLanguages":["en-US"]}"#
+    let json = #"{"defaultDetail":"brief","outputCharacterCap":1234,"ocrLanguages":["en-US"],"includeImageAttachments":false}"#
     let configuration = try JSONDecoder().decode(SightloomConfiguration.self, from: Data(json.utf8))
     #expect(configuration.defaultDetail == .brief)
     #expect(configuration.outputCharacterCap == 1_234)
     #expect(configuration.ocrLanguages == ["en-US"])
+    #expect(configuration.includeImageAttachments == false)
     #expect(configuration.cacheEnabled == SightloomConfiguration.default.cacheEnabled)
     #expect(configuration.batchImageLimit == SightloomConfiguration.default.batchImageLimit)
 }

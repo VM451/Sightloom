@@ -14,6 +14,7 @@ public struct SightloomConfiguration: Codable, Sendable, Equatable {
     public var allowedRoots: [String]
     public var loggingEnabled: Bool
     public var ocrFallbackWhenModelUnavailable: Bool
+    public var includeImageAttachments: Bool
 
     public static let `default` = SightloomConfiguration()
 
@@ -30,7 +31,8 @@ public struct SightloomConfiguration: Codable, Sendable, Equatable {
         batchImageLimit: Int = 8,
         allowedRoots: [String] = [],
         loggingEnabled: Bool = false,
-        ocrFallbackWhenModelUnavailable: Bool = true
+        ocrFallbackWhenModelUnavailable: Bool = true,
+        includeImageAttachments: Bool = true
     ) {
         self.defaultDetail = defaultDetail
         self.outputCharacterCap = outputCharacterCap
@@ -45,6 +47,7 @@ public struct SightloomConfiguration: Codable, Sendable, Equatable {
         self.allowedRoots = allowedRoots
         self.loggingEnabled = loggingEnabled
         self.ocrFallbackWhenModelUnavailable = ocrFallbackWhenModelUnavailable
+        self.includeImageAttachments = includeImageAttachments
     }
 
     public init(from decoder: Decoder) throws {
@@ -63,6 +66,7 @@ public struct SightloomConfiguration: Codable, Sendable, Equatable {
         allowedRoots = try container.decodeIfPresent([String].self, forKey: .allowedRoots) ?? defaults.allowedRoots
         loggingEnabled = try container.decodeIfPresent(Bool.self, forKey: .loggingEnabled) ?? defaults.loggingEnabled
         ocrFallbackWhenModelUnavailable = try container.decodeIfPresent(Bool.self, forKey: .ocrFallbackWhenModelUnavailable) ?? defaults.ocrFallbackWhenModelUnavailable
+        includeImageAttachments = try container.decodeIfPresent(Bool.self, forKey: .includeImageAttachments) ?? defaults.includeImageAttachments
     }
 
     public static func load(environment: [String: String] = ProcessInfo.processInfo.environment) throws -> SightloomConfiguration {

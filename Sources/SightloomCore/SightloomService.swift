@@ -14,7 +14,7 @@ public struct SightloomService: Sendable {
         self.configuration = configuration
         self.loader = ImageLoader(configuration: configuration)
         self.perceptionExtractor = PerceptionExtractor(ocrLanguages: configuration.ocrLanguages)
-        self.languageAnalyzer = LanguageAnalyzer()
+        self.languageAnalyzer = LanguageAnalyzer(includeImageAttachments: configuration.includeImageAttachments)
         self.cache = configuration.cacheEnabled
             ? try? ResultCache(directory: configuration.resolvedCacheDirectory, maximumBytes: configuration.cacheMaximumBytes)
             : nil

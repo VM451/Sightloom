@@ -12,8 +12,11 @@ public actor LanguageAnalyzer {
 
     private var prewarmTask: Task<Void, Never>?
     private var reusableSessions: [SessionReuseKey: LanguageModelSession] = [:]
+    private let includeImageAttachments: Bool
 
-    public init() {}
+    public init(includeImageAttachments: Bool = true) {
+        self.includeImageAttachments = includeImageAttachments
+    }
 
     public func prewarm() {
         guard prewarmTask == nil else { return }
@@ -36,7 +39,7 @@ public actor LanguageAnalyzer {
             """
         )
         defer { resetTranscript(of: session) }
-        if let image = WarmupImage.make() {
+        if includeImageAttachments, let image = WarmupImage.make() {
             _ = try? await session.respond(options: GenerationOptions(temperature: 0, maximumResponseTokens: 4)) {
                 "Reply with the single word ready. Do not describe the attached warm-up image."
                 Attachment(image)
@@ -292,7 +295,8 @@ public actor LanguageAnalyzer {
     }
 
     private func attachments(for pages: [AnalyzedPage]) -> [Attachment<ImageAttachmentContent>] {
-        pages.prefix(4).map {
+        guard includeImageAttachments else { return [] }
+        return pages.prefix(4).map {
             Attachment($0.page.cgImage).label("page \($0.page.pageNumber)")
         }
     }

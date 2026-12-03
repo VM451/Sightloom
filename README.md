@@ -72,11 +72,12 @@ Example:
   "batchImageLimit": 8,
   "allowedRoots": [],
   "loggingEnabled": false,
-  "ocrFallbackWhenModelUnavailable": true
+  "ocrFallbackWhenModelUnavailable": true,
+  "includeImageAttachments": true
 }
 ```
 
-An empty `ocrLanguages` uses Vision automatic language detection. Set explicit BCP-47 identifiers for predictable OCR in multilingual environments. `allowedRoots` defaults to the user home, `/Volumes`, temporary directories, and the server working directory while blocking sensitive credential locations; set narrower roots for stricter deployments.
+`includeImageAttachments` defaults to true for maximum visual grounding. Set it to false to force a facts-only two-stage prompt when you want to compare speed/accuracy or avoid image attachment overhead. An empty `ocrLanguages` uses Vision automatic language detection. Set explicit BCP-47 identifiers for predictable OCR in multilingual environments. `allowedRoots` defaults to the user home, `/Volumes`, temporary directories, and the server working directory while blocking sensitive credential locations; set narrower roots for stricter deployments.
 
 ## Development
 
