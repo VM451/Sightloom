@@ -1,6 +1,6 @@
 # Sightloom verification evidence
 
-Date: 2025-12-03 development-machine verification (host clock output may render some test timestamps unusually because of local calendar settings).
+Date: 2026-12-03 development-machine verification (host clock output may render some test timestamps unusually because of local calendar settings).
 
 ## Environment
 
