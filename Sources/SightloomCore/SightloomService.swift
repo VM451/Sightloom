@@ -76,7 +76,7 @@ public struct SightloomService: Sendable {
         let detail = requestedDetail ?? configuration.defaultDetail
         let started = Date()
         let loaded = try loader.load(input)
-        let key = cacheKey(loaded, tool: "describe_image", parameters: ["detail": detail.rawValue, "focus": focus ?? ""])
+        let key = cacheKey(loaded, tool: "describe_image", parameters: ["detail": detail.rawValue, "focus": focus ?? "", "attachments": configuration.includeImageAttachments ? "1" : "0"])
         if let cached = await cachedMarkdown(for: key) {
             return result(markdown: cached, cached: true, started: started, pageCount: loaded.pages.count, modelUsed: true)
         }
@@ -137,7 +137,7 @@ public struct SightloomService: Sendable {
         let detail = requestedDetail ?? configuration.defaultDetail
         let started = Date()
         let loaded = try loader.load(input)
-        let key = cacheKey(loaded, tool: "describe_ui", parameters: ["detail": detail.rawValue, "focus": focus ?? ""])
+        let key = cacheKey(loaded, tool: "describe_ui", parameters: ["detail": detail.rawValue, "focus": focus ?? "", "attachments": configuration.includeImageAttachments ? "1" : "0"])
         if let cached = await cachedMarkdown(for: key) {
             return result(markdown: cached, cached: true, started: started, pageCount: loaded.pages.count, modelUsed: true)
         }
@@ -200,7 +200,7 @@ public struct SightloomService: Sendable {
         let detail = requestedDetail ?? configuration.defaultDetail
         let started = Date()
         let loaded = try loader.load(input)
-        let key = cacheKey(loaded, tool: "ask_about_image", parameters: ["detail": detail.rawValue, "question": trimmedQuestion])
+        let key = cacheKey(loaded, tool: "ask_about_image", parameters: ["detail": detail.rawValue, "question": trimmedQuestion, "attachments": configuration.includeImageAttachments ? "1" : "0"])
         if let cached = await cachedMarkdown(for: key) {
             return result(markdown: cached, cached: true, started: started, pageCount: loaded.pages.count, modelUsed: true)
         }
