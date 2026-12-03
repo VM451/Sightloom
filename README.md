@@ -85,7 +85,10 @@ Example:
 swift build
 swift test
 ./Scripts/build-plugin-binary.sh release
+./Scripts/verify.sh
 ```
+
+`./Scripts/verify.sh` runs `swift test` (through `agent-heavyweight` when present), `./bin/sightloom check-availability`, and a stdio MCP smoke test (`initialize`, `tools/list`, `extract_text`). Run `build-plugin-binary.sh release` first so `bin/sightloom` exists.
 
 The package has three products/target layers:
 
@@ -93,7 +96,16 @@ The package has three products/target layers:
 - `SightloomMCP`: MCP tool catalog and stdio server
 - `sightloom`: executable CLI
 
-Tests cover input validation, configuration defaults, image loading, OCR fixtures, colors, cache behavior, MCP tool listing, availability, error handling, benchmark scoring, and an in-memory MCP OCR round trip.
+The Swift Testing suite has 74 tests (62 `SightloomCoreTests` + 12 `SightloomMCPTests`), all fast and deterministic, with no Foundation Models inference:
+
+- Image loading: file, raw base64, and `data:` URL inputs with identical content hashes; invalid, empty, oversized, corrupt, missing, and directory inputs.
+- Security: path allow-listing against custom roots, and blocking of sensitive directories (`.ssh`, `.aws`, `.gnupg`, `.kube`, keychains) even inside an allowed root.
+- Formats: PNG, JPEG, TIFF, and GIF decoding; downscaling to the configured dimension; PDF rendering with page limits; corrupt PDF errors.
+- Rendering: markdown sections for descriptions, UI, answers, comparisons, OCR, fallback, and availability; output truncation.
+- Cache: size-based LRU eviction, recency refresh on read, key order independence, corrupt-entry handling, and cross-mode isolation of attachment-dependent results.
+- Configuration: `SIGHTLOOM_CONFIG_JSON` / `SIGHTLOOM_CONFIG` / `PLUGIN_DATA` precedence, cache directory and allowed-root resolution, and all 14 `SightloomError` descriptions.
+- Perception: dominant colors (solid colors and a two-color split) and Vision OCR on error-dialog, diagram, and mockup benchmark cases; benchmark scoring.
+- MCP: tool schemas (strict `additionalProperties`, annotations, required fields), `extract_text` via base64 and data URLs, caching through `clear_cache`, and tool-error responses for invalid input and unknown tools.
 
 ### Benchmark corpus
 
